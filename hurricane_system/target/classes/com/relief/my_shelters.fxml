@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="900.0" prefWidth="1600.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MySheltersController">
+   <left>
+      <VBox prefHeight="901.0" prefWidth="350.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <Pane prefHeight="181.0" prefWidth="261.0" styleClass="sidebar-background">
+               <children>
+                  <AnchorPane prefHeight="200.0" prefWidth="270.0">
+                     <children>
+                        <Label alignment="TOP_LEFT" layoutX="180.0" layoutY="13.0" prefHeight="155.0" prefWidth="157.0" styleClass="website-name" text="HURRICANE&#10;RELIEF&#10;TRACKER" />
+                        <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/hurricane-logo.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </Pane>
+            <VBox prefHeight="729.0" prefWidth="353.0">
+               <children>
+                  <Button id="home-button" fx:id="navHome" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToHome" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="Home">
+                     <graphic>
+                        <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/home-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button id="map-button" fx:id="navMap" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToMap" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="Map">
+                     <graphic>
+                        <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/map-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="navViewRequestVictim" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToViewRequestVictim" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="View Request">
+                     <graphic>
+                        <ImageView fitHeight="58.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/view-request.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="navFindShelters" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#gotofindshelters" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="Find Shelters">
+                     <graphic>
+                        <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/FindShelterIcon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="navMyShelters" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToMyShelters" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="My Shelters">
+                     <graphic>
+                        <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/my-shelters-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="navLogout" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToLogout" prefHeight="72.0" prefWidth="334.0" styleClass="nav-button" text="Logout">
+                     <graphic>
+                        <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/logout-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane prefHeight="907.0" prefWidth="1301.0" styleClass="main-background" BorderPane.alignment="CENTER">
+         <children>
+            <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
+               <children>
+                  <Label layoutX="567.0" layoutY="6.0" text="My Shelters" />
+                  <VBox layoutX="6.0" layoutY="34.0" prefHeight="800.0" prefWidth="1175.0">
+                     <children>
+                        <Label fx:id="shelterName" text="(Shelter name)" />
+                        <HBox prefHeight="63.0" prefWidth="1175.0">
+                           <children>
+                              <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/location-icon.png" />
+                                 </image>
+                              </ImageView>
+                              <Label fx:id="location" text="(Location)" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="52.0" prefWidth="1175.0">
+                           <children>
+                              <ImageView fitHeight="24.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/phone-icon.png" />
+                                 </image>
+                              </ImageView>
+                              <Label fx:id="phoneNumber" text="(Phone number)" />
+                           </children>
+                        </HBox>
+                        <Separator prefHeight="2.0" prefWidth="1175.0" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="100.0" prefWidth="100.0" />
+                              <VBox prefHeight="100.0" prefWidth="270.0">
+                                 <children>
+                                    <HBox prefHeight="23.0" prefWidth="270.0">
+                                       <children>
+                                          <Label prefHeight="17.0" prefWidth="230.0" text="Avaliable Space" />
+                                          <ImageView fitHeight="21.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/bed-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <Label prefHeight="56.0" prefWidth="116.0" text="# Beds">
+                                       <font>
+                                          <Font size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="out of # total" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="100.0" />
+                              <VBox prefHeight="100.0" prefWidth="270.0">
+                                 <children>
+                                    <HBox prefHeight="23.0" prefWidth="270.0">
+                                       <children>
+                                          <Label prefHeight="17.0" prefWidth="230.0" text="Pending Request" />
+                                          <ImageView fitHeight="21.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/pending-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <Label prefHeight="56.0" prefWidth="116.0" text="#">
+                                       <font>
+                                          <Font size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="awaiting response" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="100.0" />
+                              <VBox prefHeight="100.0" prefWidth="270.0">
+                                 <children>
+                                    <HBox prefHeight="23.0" prefWidth="270.0">
+                                       <children>
+                                          <Label prefHeight="17.0" prefWidth="230.0" text="Victims" />
+                                          <ImageView fitHeight="21.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/victim-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <Label prefHeight="56.0" prefWidth="116.0" text="# victims">
+                                       <font>
+                                          <Font size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="residing in the shelter" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="80.0" prefWidth="1175.0" />
+                        <HBox prefHeight="40.0" prefWidth="1175.0">
+                           <children>
+                              <ToggleButton fx:id="queueToggle" mnemonicParsing="false" onAction="#showQueue" prefHeight="93.0" prefWidth="89.0" text="Queue" />
+                              <ToggleButton fx:id="victimsToggle" mnemonicParsing="false" onAction="#showVictims" prefHeight="88.0" prefWidth="89.0" text="Victims" />
+                              <ToggleButton fx:id="resourcesToggle" mnemonicParsing="false" onAction="#showResources" prefHeight="88.0" prefWidth="89.0" text="Resources" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="50.0" prefWidth="1175.0" />
+                        <VBox fx:id="infoDisplay" prefHeight="396.0" prefWidth="1175.0" />
+                     </children>
+                  </VBox>
+                  <Button id="view-another-shelter" fx:id="viewAnotherShelterButton" layoutX="955.0" layoutY="4.0" mnemonicParsing="false" onAction="#viewAnotherShelter" text="View Another Shelter">
+                     <graphic>
+                        <ImageView fitHeight="37.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/FindShelterIcon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </Pane>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
