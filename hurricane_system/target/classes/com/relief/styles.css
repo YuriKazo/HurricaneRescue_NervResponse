@@ -15,16 +15,16 @@
     -fx-effect: dropshadow(gaussian, rgba(21, 50, 75, 0.15), 6, 0, 0, 2);
 }
 
-/* Hover Effect */
-.button:hover {
-    -fx-background-color: #1B6579;
-    -fx-effect: dropshadow(gaussian, rgba(21, 50, 75, 0.25), 8, 0, 0, 3);
+.nav-background .nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
 }
 
-/* Click Effect */
-.button:pressed {
-    -fx-background-color: #15324B;
-    -fx-effect: none;
+#current-button {
+    -fx-background-color: #2A7ABF;
 }
 
 /* Disabled Button */
@@ -32,11 +32,163 @@
     -fx-background-color: #B8C9CE;
     -fx-text-fill: #FFFFFF;
     -fx-opacity: 1;
-
-
 }
 
-#NavVBox {
-    -fx-background-image: url("com/relief/images/Nav-Background.png");
+.nav-background {
+    -fx-background-image: url("images/Nav-Background.png");
+}
+
+.main-background {
+    -fx-background-image: url("images/Background.png");
+}
+
+.website-name {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+.label {
+    -fx-text-fill: white;
+}
+
+.capabilities-button {
+    -fx-background-color: #0F2340;
+    -fx-background-radius: 30px;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 14px;
+}
+
+.capabilities-button:hover {
+    -fx-background-color: #1B3A66;
+}
+
+/* Sidebar */
+.sidebar,
+.sidebar-background {
+    -fx-background-color: #0B2243;
+}
+
+/* See-through white panel */
+.form-background {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-background-radius: 20px;
+}
+
+/* Navy pill buttons */
+.button {
+    -fx-background-color: #1E3350;
+    -fx-background-radius: 30px;
+    -fx-border-radius: 30px;
+}
+
+.button:hover {
+    -fx-background-color: #2A4670;
+}
+
+/* Close button */
+.button.request-button-close {
+    -fx-background-color: #3A5675;
+}
+
+/* Add/Remove Capabilities button */
+.button.capabilities-button {
+    -fx-background-color: #0F2340;
+}
+
+.button.capabilities-button:hover {
+    -fx-background-color: #1B3A66;
+}
+
+/* Login / Sign Up toggle backdrop */
+.form-background > .hbox {
+    -fx-background-color: #1F3A63;
+    -fx-background-radius: 30px;
+    -fx-pref-height: 42px;
+    -fx-min-height: 42px;
+}
+
+/* Login / Sign Up toggle buttons */
+.auth-toggle {
+    -fx-background-color: #1F3A63;
+    -fx-background-radius: 30px;
+    -fx-background-insets: 0;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-pref-height: 42px;
+    -fx-min-height: 42px;
+    -fx-cursor: hand;
+}
+
+/* Selected toggle */
+.auth-toggle:selected {
+    -fx-background-color: #3F78B8;
+}
+
+/* Text fields */
+.text-field,
+.text-field:focused {
+    -fx-background-color: white;
+    -fx-background-radius: 30px;
+    -fx-background-insets: 0;
+    -fx-border-color: #3B7F99;
+    -fx-border-width: 3px;
+    -fx-border-radius: 30px;
+    -fx-text-fill: #1E3350;
+    -fx-prompt-text-fill: #8A929C;
+    -fx-font-size: 13px;
+    -fx-padding: 0 18px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field:focused {
+    -fx-border-color: #4FA3C0;
+}
+
+.anchor-pane > .text-field {
+    -fx-pref-height: 42px;
+    -fx-min-height: 42px;
+}
+
+/* Field labels */
+.field-label,
+.anchor-pane > .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Logo text in the panel */
+.anchor-pane > .website-name {
+    -fx-font-size: 32px;
+    -fx-font-style: italic;
+}
+
+/* "Active Hurricane" title box */
+.form-background > .vbox > .label {
+    -fx-background-color: #24416E;
+    -fx-background-radius: 20px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 351px;
+    -fx-pref-height: 75px;
+}
+
+/* Hurricane info box */
+.hurricane-info-background {
+    -fx-background-color: #15324BCC;
+    -fx-background-radius: 20px;
+}
+
+.hurricane-info-background > .label {
+    -fx-font-weight: bold;
 }
 
