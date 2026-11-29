@@ -28,7 +28,7 @@ public class HomeController {
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
         BooleanBinding admin = Session.isRole(AccountType.ADMIN);
 
-        //Session.setRole(AccountType.VICTIM);
+        Session.setRole(AccountType.ADMIN);
 
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
@@ -106,7 +106,7 @@ public class HomeController {
 
     @FXML
     private void goToMyShelters() throws IOException {
-        App.setRoot("myshelters");
+        App.setRoot("my_shelters");
     }
 
     @FXML

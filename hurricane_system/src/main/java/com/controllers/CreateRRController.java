@@ -100,7 +100,7 @@ public class CreateRRController {
 
     @FXML
     private void goToMyShelters() throws IOException {
-        App.setRoot("myshelters");
+        App.setRoot("my_shelters");
     }
 
     @FXML
