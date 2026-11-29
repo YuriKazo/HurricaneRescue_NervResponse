@@ -30,6 +30,7 @@ public class FindRRController {
 
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
+        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
         bindVisible(navViewRequestsBox, Session.loggedIn());
         bindVisible(navFindShelterBox, Session.loggedIn());
         bindVisible(navMySheltersBox, admin);
@@ -104,6 +105,8 @@ public class FindRRController {
 
     @FXML
     private void logOut() throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.logout();
         Session.setRole(null);
     }
 

@@ -28,10 +28,11 @@ public class HomeController {
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
         BooleanBinding admin = Session.isRole(AccountType.ADMIN);
 
-        Session.setRole(AccountType.ADMIN);
+        //Session.setRole(AccountType.ADMIN);
 
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
+        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
         bindVisible(navViewRequestsBox, Session.loggedIn());
         bindVisible(navFindShelterBox, Session.loggedIn());
         bindVisible(navMySheltersBox, admin);
@@ -111,6 +112,8 @@ public class HomeController {
 
     @FXML
     private void logOut() throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.logout();
         Session.setRole(null);
     }
 

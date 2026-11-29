@@ -34,6 +34,7 @@ public class LoginController {
 
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
+        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
         bindVisible(navViewRequestsBox, Session.loggedIn());
         bindVisible(navFindShelterBox, Session.loggedIn());
         bindVisible(navMySheltersBox, admin);
@@ -67,7 +68,6 @@ public class LoginController {
     void login(ActionEvent event) {
         String username = txt_username.getText();
         String password = txt_password.getText();
-        System.out.println(username + " " + password);
 
         ReliefApplication app = ReliefApplication.getInstance();
 
@@ -76,10 +76,17 @@ public class LoginController {
             return;
         }
 
+
         try {
+            if (app.viewAccount().getAccountType() == AccountType.ADMIN)
+                Session.setRole(AccountType.ADMIN);
+            else if (app.viewAccount().getAccountType() == AccountType.VOLUNTEER)
+                Session.setRole(AccountType.VOLUNTEER);
+            else if (app.viewAccount().getAccountType() == AccountType.VICTIM)
+                Session.setRole(AccountType.VICTIM);
             App.setRoot("home");
         } catch (java.io.IOException e) {
-            lbl_error.setText("Unable to load home screen");
+            lbl_error.setText("Unable to login");
         }
 
     }
@@ -139,6 +146,8 @@ public class LoginController {
 
     @FXML
     private void logOut() throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.logout();
         Session.setRole(null);
     }
 
