@@ -9,6 +9,8 @@ module com.relief {
 
     opens com.controllers to javafx.fxml;
     opens com.relief to javafx.fxml;
+    opens com.movement to javafx.fxml;
     exports com.relief;
     exports com.controllers;
+    exports com.movement;
 }

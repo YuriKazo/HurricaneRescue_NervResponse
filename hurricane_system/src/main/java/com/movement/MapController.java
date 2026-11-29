@@ -1,5 +1,6 @@
 package com.movement;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import com.location.*;
 import com.model.Location;
@@ -9,6 +10,7 @@ import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
+
 
 public class MapController {
 
@@ -96,7 +98,7 @@ public class MapController {
 
     private void loadMapPage() {
         String mapPage = MapController.class
-                .getResource("map.html")
+                .getResource("/com/relief/map.html")
                 .toExternalForm();
 
         webView.getEngine().load(mapPage);
@@ -211,5 +213,26 @@ public class MapController {
         javascript.append("]);");
 
         webView.getEngine().executeScript(javascript.toString());
+    }
+
+    @FXML
+    private void goToHome() throws IOException {
+    }
+
+    @FXML
+    private void goToMap() throws IOException {
+    }
+
+    @FXML
+    private void goToCreateReliefRequest() throws IOException {
+        
+    }
+
+    @FXML
+    private void goToLogin() throws IOException {
+    }
+
+    @FXML
+    private void goToSignUp() throws IOException {
     }
 }
