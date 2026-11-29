@@ -1,9 +1,12 @@
 package com.controllers;
 
+import javafx.beans.binding.BooleanBinding;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-
+import javafx.scene.Node;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.beans.binding.Bindings;
 
 import java.io.IOException;
 
@@ -12,6 +15,41 @@ import com.model.*;
 import com.relief.App;
 
 public class SignUpController {
+
+    @FXML private VBox navHomeBox, navMapBox, navRRBox, navLoginBox, navSignUpBox, navViewRequestsBox, navFindShelterBox, navLogOutBox, navProfileBox, navMySheltersBox;
+
+    @FXML private Button navRRButton;
+
+    @FXML
+    public void initialize() {
+        
+        BooleanBinding loggedOut = Session.loggedIn().not();
+        BooleanBinding victim = Session.isRole(AccountType.VICTIM);
+        BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
+        BooleanBinding admin = Session.isRole(AccountType.ADMIN);
+
+        bindVisible(navLoginBox, loggedOut);
+        bindVisible(navSignUpBox, loggedOut);
+        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
+        bindVisible(navViewRequestsBox, Session.loggedIn());
+        bindVisible(navFindShelterBox, Session.loggedIn());
+        bindVisible(navMySheltersBox, admin);
+        bindVisible(navLogOutBox, Session.loggedIn());
+        bindVisible(navProfileBox, Session.loggedIn());
+
+        navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
+        AccountType role = Session.getRole();
+        if (role == AccountType.VICTIM || role == null)    return "Create RR";
+        if (role == AccountType.VOLUNTEER) return "Find RR";
+        return "";
+        }, Session.roleProperty()));
+
+    }
+
+    private void bindVisible(Node node, BooleanBinding condition) {
+        node.visibleProperty().bind(condition);
+        node.managedProperty().bind(condition);
+    }
 
     @FXML
     private Button signUpButton;
@@ -31,20 +69,28 @@ public class SignUpController {
     @FXML
     private TextField txt_password;
 
+    @FXML
+    private void signUp() {
+        
+    }
 
-
- @FXML
+    @FXML
     private void goToHome() throws IOException {
         App.setRoot("home");
     }
 
     @FXML
     private void goToMap() throws IOException {
+        App.setRoot("map");
     }
 
     @FXML
-    private void goToCreateReliefRequest() throws IOException {
-        
+    private void goToReliefRequest() throws IOException {
+        if (Session.getRole() == AccountType.VICTIM || Session.getRole() == null) {
+            App.setRoot("createreliefrequest");
+        } else if (Session.getRole() == AccountType.VOLUNTEER) {
+            App.setRoot("findrequest");
+        }
     }
 
     @FXML
@@ -58,8 +104,34 @@ public class SignUpController {
     }
 
     @FXML
-    private void signUp() {
-        
+    private void goToViewRequest() throws IOException {
+        if (Session.getRole() == AccountType.VICTIM) {
+            App.setRoot("viewrequestvictim");
+        } else if (Session.getRole() == AccountType.VOLUNTEER) {
+            App.setRoot("viewrequestvolunteer");
+        }
+    }
+
+    @FXML
+    private void goToFindShelter() throws IOException {
+        App.setRoot("findshelters");
+    }
+
+    @FXML
+    private void goToMyShelters() throws IOException {
+        App.setRoot("my_shelters");
+    }
+
+    @FXML
+    private void logOut() throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.logout();
+        Session.setRole(null);
+    }
+
+    @FXML 
+    private void goToProfile() throws IOException {
+        App.setRoot("profile");
     }
 
 }

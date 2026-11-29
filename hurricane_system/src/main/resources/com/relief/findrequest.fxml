@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="900.0" prefWidth="1600.0" styleClass="main-background" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.FindRRController">
+   <left>
+      <VBox prefHeight="901.0" prefWidth="360.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <Pane prefHeight="900.0" prefWidth="360.0" styleClass="sidebar-background">
+               <children>
+                  <VBox layoutY="172.0" prefHeight="729.0" prefWidth="360.0" styleClass="nav-background">
+                     <children>
+                        <VBox prefHeight="1500.0" prefWidth="360.0" VBox.vgrow="NEVER">
+                           <children>
+                              <VBox fx:id="navHomeBox" prefHeight="93.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button fx:id="navHome" alignment="BASELINE_LEFT" graphicTextGap="50.0" maxHeight="-Infinity" mnemonicParsing="false" onAction="#goToHome" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Home">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/home-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navMapBox" prefHeight="93.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button fx:id="navMap" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToMap" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Map">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/map-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navRRBox" prefHeight="93.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button id="current-button" fx:id="navRRButton" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToReliefRequest" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Create RR">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/request-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navLoginBox" prefHeight="93.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button fx:id="navLogin" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToLogin" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Login">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/login-logo.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navSignUpBox" prefHeight="93.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button fx:id="navSignUp" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToSignUp" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Sign Up">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/sign-up-logo.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navViewRequestsBox" prefHeight="93.0" prefWidth="100.0">
+                                 <children>
+                                    <Button alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToViewRequest" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="View Req">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/view-request.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navFindShelterBox" prefHeight="93.0" prefWidth="100.0">
+                                 <children>
+                                    <Button fx:id="navLogin11" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToFindShelter" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Find Shelter">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/findShelterIcon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navMySheltersBox" prefHeight="93.0" prefWidth="100.0">
+                                 <children>
+                                    <Button alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToMyShelters" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="My Shelters">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/my-shelters-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="navLogOutBox" prefHeight="93.0" prefWidth="100.0">
+                                 <children>
+                                    <Button fx:id="navLogin111" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#logOut" prefHeight="72.0" prefWidth="354.0" styleClass="nav-button" text="Logout">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/logout-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="100.0" VBox.vgrow="ALWAYS" />
+                              <VBox fx:id="navProfileBox" prefHeight="0.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Button fx:id="navProfile" alignment="BASELINE_LEFT" graphicTextGap="50.0" mnemonicParsing="false" onAction="#goToProfile" styleClass="nav-button">
+                                       <graphic>
+                                          <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/profile-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <VBox.margin>
+                              <Insets left="2.0" />
+                           </VBox.margin>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <AnchorPane prefHeight="168.0" prefWidth="363.0">
+                     <children>
+                        <Label alignment="TOP_LEFT" layoutX="113.0" layoutY="13.0" prefHeight="132.0" prefWidth="249.0" styleClass="website-name" text="HURRICANE&#10;RELIEF&#10;TRACKER" />
+                        <ImageView fitHeight="113.0" fitWidth="113.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/hurricane-logo.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </Pane>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane prefHeight="907.0" prefWidth="1301.0" styleClass="main-background" BorderPane.alignment="CENTER">
+         <children>
+            <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
+               <children>
+                  <Label fx:id="lbl_welcome" alignment="CENTER" contentDisplay="CENTER" layoutX="374.0" layoutY="36.0" prefHeight="102.0" prefWidth="453.0">
+                     <font>
+                        <Font size="30.0" />
+                     </font>
+                  </Label>
+                  <VBox alignment="TOP_CENTER" layoutX="225.0" layoutY="201.0" prefHeight="588.0" prefWidth="725.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="hurricane-info-background">
+                           <children>
+                              <Label fx:id="lbl_hurricane_info" prefHeight="197.0" prefWidth="727.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <Label layoutX="438.0" layoutY="33.0" prefHeight="68.0" prefWidth="270.0" text="Relief Request Near Me">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="100.0" layoutY="103.0" prefHeight="57.0" prefWidth="100.0" text="Distance">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="109.0" layoutY="250.0" prefHeight="57.0" prefWidth="75.0" text="Date">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <VBox fx:id="ShelterContainer" layoutX="111.0" layoutY="567.0" prefHeight="110.0" prefWidth="1012.0" />
+                  <Slider blockIncrement="5.0" layoutX="30.0" layoutY="125.0" min="10.0" prefHeight="110.0" prefWidth="251.0" snapToTicks="true" />
+                  <Label layoutX="30.0" layoutY="190.0" prefHeight="26.0" prefWidth="54.0" text="10 Miles" />
+                  <Label layoutX="225.0" layoutY="190.0" prefHeight="26.0" prefWidth="54.0" text="100 Miles" />
+                  <Label layoutX="300.0" layoutY="250.0" prefHeight="57.0" prefWidth="119.0" text="Location">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="650.0" layoutY="250.0" prefHeight="57.0" prefWidth="160.0" text="Priority Level">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <VBox fx:id="navReliefRequestVolunteer" layoutX="39.0" layoutY="310.0" prefHeight="503.0" prefWidth="1106.0" />
+               </children>
+            </Pane>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

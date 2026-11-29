@@ -188,8 +188,12 @@ public class ReliefApplication {
 	 * @return The active hurricane
 	 */
 	public Hurricane viewHurricane() {
+		try {
 		Hurricane activeHurricane = hurricaneList.getNearestHurricane(currentAccount.getCurrentLocation().getZip());
 		return activeHurricane;
+	} catch (Exception e) {
+		return hurricaneList.getHurricanes().get(0);
+	}
 	}
 
 	/**
