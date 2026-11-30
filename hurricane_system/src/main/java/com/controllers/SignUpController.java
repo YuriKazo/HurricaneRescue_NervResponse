@@ -7,8 +7,10 @@ import javafx.scene.Node;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.beans.binding.Bindings;
+import javafx.scene.control.Label;
 
 import java.io.IOException;
+//import java.lang.classfile.Label;
 
 import com.model.*;
 
@@ -51,6 +53,27 @@ public class SignUpController {
         node.managedProperty().bind(condition);
     }
 
+    @FXML 
+    private void selectVictim () throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.accountTypeSelect(AccountType.VICTIM);
+        App.setRoot("signup");
+    }
+
+    @FXML 
+    private void selectVolunteer () throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.accountTypeSelect(AccountType.VOLUNTEER);
+        App.setRoot("signup");
+    }
+
+    @FXML 
+    private void selectAdmin () throws IOException {
+        ReliefApplication app = ReliefApplication.getInstance();
+        app.accountTypeSelect(AccountType.ADMIN);
+        App.setRoot("signup");
+    }
+
     @FXML
     private Button signUpButton;
 
@@ -69,9 +92,40 @@ public class SignUpController {
     @FXML
     private TextField txt_password;
 
+    @FXML 
+    private Label errorLabel;
+
     @FXML
     private void signUp() {
-        
+        String fN = txt_first_name.getText();
+        String lN = txt_last_name.getText();
+        String eM = txt_email.getText();
+        String pW = txt_password.getText();
+        String pN = txt_phone_number.getText();
+
+        ReliefApplication app = ReliefApplication.getInstance();
+
+        if (app.createAccount(fN, lN, eM, pW, pN, app.getTypeSelection()) == null) {
+            errorLabel.setText("Error: Empty Field or Taken Email");
+            return;
+        }
+
+        if (!app.login(eM, pW)) {
+            errorLabel.setText("Invalid email or password");
+            return;
+        }
+
+        try {
+            if (app.viewAccount().getAccountType() == AccountType.ADMIN)
+                Session.setRole(AccountType.ADMIN);
+            else if (app.viewAccount().getAccountType() == AccountType.VOLUNTEER)
+                Session.setRole(AccountType.VOLUNTEER);
+            else if (app.viewAccount().getAccountType() == AccountType.VICTIM)
+                Session.setRole(AccountType.VICTIM);
+            App.setRoot("home");
+        } catch (java.io.IOException e) {
+            errorLabel.setText("Unable to login");
+        }
     }
 
     @FXML

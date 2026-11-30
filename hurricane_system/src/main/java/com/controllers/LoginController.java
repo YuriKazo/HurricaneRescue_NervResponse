@@ -72,10 +72,9 @@ public class LoginController {
         ReliefApplication app = ReliefApplication.getInstance();
 
         if (!app.login(username, password)) {
-            lbl_error.setText("Invalid username or password");
+            lbl_error.setText("Invalid Email or password");
             return;
         }
-
 
         try {
             if (app.viewAccount().getAccountType() == AccountType.ADMIN)
@@ -117,7 +116,7 @@ public class LoginController {
 
     @FXML
     private void goToSignUp() throws IOException {
-        App.setRoot("signup");
+        App.setRoot("signupselection");
     }
 
     @FXML

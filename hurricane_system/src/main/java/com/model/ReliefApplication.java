@@ -21,6 +21,7 @@ public class ReliefApplication {
 	private boolean adminFlag;
 	private boolean volunteerFlag;
 	private Hurricane activeHurricane;
+	private AccountType typeSelection; 
 
 	/**
 	 * Creates the application and loads the account, shelter, and relief request lists.
@@ -129,8 +130,8 @@ public class ReliefApplication {
 	 * @param pN The phone number of the new user
 	 * @return The newly created account, or null if it could not be created
 	 */
-	public Account createAccount(String fN, String lN, String email, String pW, String pN) {
-		if (!accountList.addUser(fN, lN, email, pW, pN)) return null;
+	public Account createAccount(String fN, String lN, String email, String pW, String pN, AccountType type) {
+		if (!accountList.addUser(fN, lN, email, pW, pN, type)) return null;
 
 		return accountList.getAccount(email, pW);
 	}
@@ -141,6 +142,22 @@ public class ReliefApplication {
 	 */
 	public void updateLocation(Location location){
 		currentAccount.setLocation(location);
+	}
+
+	/**
+	 * Used by the front end to select what type of account is registered
+	 * @param type provides the type of account
+	 */
+	public void accountTypeSelect (AccountType type){
+		this.typeSelection = type;
+	}
+
+	/**
+	 * Used by the front end to select what type of account is registered
+	 * @return
+	 */
+	public AccountType getTypeSelection() {
+		return this.typeSelection; 
 	}
 
 	/**

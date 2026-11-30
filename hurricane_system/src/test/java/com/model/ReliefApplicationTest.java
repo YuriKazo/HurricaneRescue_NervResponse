@@ -244,14 +244,14 @@ public class ReliefApplicationTest {
 
 	@Test
 	public void testCreateAccountValidAccount() {
-		Account created = application.createAccount("Maria", "Lopez", "maria@test.com", "mariaPass1", "803-555-0199");
+		Account created = application.createAccount("Maria", "Lopez", "maria@test.com", "mariaPass1", "803-555-0199", AccountType.VICTIM);
 
 		assertEquals("maria@test.com", created.getEmail());
 	}
 
 	@Test
 	public void testCreateAccountDuplicateEmail() {
-		assertNull(application.createAccount("Maria", "Lopez", "sophred@test.com", "mariaPass1", "803-555-0199"));
+		assertNull(application.createAccount("Maria", "Lopez", "sophred@test.com", "mariaPass1", "803-555-0199", AccountType.VICTIM));
 	}
 
 	// makeRequest()

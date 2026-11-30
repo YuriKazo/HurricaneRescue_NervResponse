@@ -79,7 +79,7 @@ public class MySheltersController {
 
     @FXML
     private void goToSignUp() throws IOException {
-        App.setRoot("signup");
+        App.setRoot("signupselection");
     }
 
     @FXML

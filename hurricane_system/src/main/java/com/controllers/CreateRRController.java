@@ -82,7 +82,7 @@ public class CreateRRController {
 
     @FXML
     private void goToSignUp() throws IOException {
-        App.setRoot("signup");
+        App.setRoot("signupselection");
     }
 
     @FXML

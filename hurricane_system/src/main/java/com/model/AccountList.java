@@ -88,12 +88,17 @@ public class AccountList {
      * @param phoneNumber the user's phone number
      * @return true if the account was added, false if validation fails or the email already exists
      */
-	public boolean addUser(String firstName, String lastName, String email, String passWord, String phoneNumber) {
+	public boolean addUser(String firstName, String lastName, String email, String passWord, String phoneNumber, AccountType type) {
 		if (firstName == null || lastName == null || email == null || passWord == null) return false;
 		if (email.isBlank() || passWord.isBlank()) return false;
 		if (haveEmail(email)) return false;
 
-		users.add(new Victim(firstName, email, lastName, passWord, phoneNumber));
+		if (type == AccountType.VOLUNTEER)
+			users.add(new Volunteer(firstName, email, lastName, passWord, phoneNumber));
+		else if (type == AccountType.ADMIN)
+			users.add(new Admin(firstName, email, lastName, passWord, phoneNumber));
+		else
+			users.add(new Victim(firstName, email, lastName, passWord, phoneNumber));
 		saveAccount();
 		return true;
 	}
