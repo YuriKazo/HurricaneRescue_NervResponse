@@ -40,6 +40,9 @@ public class Address {
     }
 
     public String toString() {
-        return String.format("%s, %s, %s %s", street, city, state, zip);
+        return java.util.stream.Stream.of(street, city, state, zip)
+                .filter(part -> part != null && !part.isBlank())
+                .map(String::trim)
+                .collect(java.util.stream.Collectors.joining(", "));
     }
 }

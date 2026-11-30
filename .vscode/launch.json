@@ -2,43 +2,48 @@
   "version": "0.2.0",
   "configurations": [
     {
-        "type": "java",
-        "name": "App",
-        "request": "launch",
-        "mainClass": "com.relief/com.movement.App",
-        "projectName": "hellofx",
-        "envFile": "${workspaceFolder}/.env"
+      "type": "java",
+      "name": "App",
+      "request": "launch",
+      "mainClass": "com.relief/com.relief.App",
+      "projectName": "hellofx",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
     },
     {
-        "type": "java",
-        "name": "ReliefUI",
-        "request": "launch",
-        "mainClass": "com.relief/com.model.ReliefUI",
-        "projectName": "hellofx",
-        "envFile": "${workspaceFolder}/.env"
+      "type": "java",
+      "name": "ReliefUI",
+      "request": "launch",
+      "mainClass": "com.relief/com.model.ReliefUI",
+      "projectName": "hellofx",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
     },
     {
-        "type": "java",
-        "name": "UI",
-        "request": "launch",
-        "mainClass": "com.relief/com.model.UI",
-        "projectName": "hurricane_system"
+      "type": "java",
+      "name": "UI",
+      "request": "launch",
+      "mainClass": "com.relief/com.model.UI",
+      "projectName": "hurricane_system",
+      "cwd": "${workspaceFolder}"
     },
     {
-        "type": "java",
-        "name": "UI",
-        "request": "launch",
-        "mainClass": "com.relief/com.model.UI",
-        "projectName": "hellofx",
-        "envFile": "${workspaceFolder}/.env"
+      "type": "java",
+      "name": "UI",
+      "request": "launch",
+      "mainClass": "com.relief/com.model.UI",
+      "projectName": "hellofx",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
     },
     {
-        "type": "java",
-        "name": "Run Map App",
-        "request": "launch",
-        "mainClass": "com.relief/com.relief.App",
-        "projectName": "hellofx",
-        "envFile": "${workspaceFolder}/.env"
+      "type": "java",
+      "name": "Run Map App",
+      "request": "launch",
+      "mainClass": "com.relief/com.relief.App",
+      "projectName": "hellofx",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
     }
-]
+  ]
 }

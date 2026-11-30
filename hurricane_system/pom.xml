@@ -5,7 +5,7 @@
 <version>0.0.1-SNAPSHOT</version>
 <properties>
 <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-<maven.compiler.release>25</maven.compiler.release>
+<maven.compiler.release>21</maven.compiler.release>
 <javafx.version>21</javafx.version>
 <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 </properties>
@@ -66,7 +66,8 @@
 <configuration>
 <jlinkImageName>hellofx</jlinkImageName>
 <launcher>launcher</launcher>
-<mainClass>hellofx/org.openjfx.hellofx.App</mainClass>
+<mainClass>com.relief/com.relief.App</mainClass>
+<workingDirectory>${project.basedir}/..</workingDirectory>
 </configuration>
 </plugin>
 </plugins>

@@ -39,7 +39,7 @@ public class MapTools {
         objectMapper = new ObjectMapper();
     }
 
-    public static MapTools getInstance() {
+    public static synchronized MapTools getInstance() {
         if(mapTools == null){
             mapTools = new MapTools();
         }
@@ -86,7 +86,7 @@ public class MapTools {
             throw new IOException(
                     "Could not convert: " + address
                             + " (HTTP " + response.statusCode() + ")"
-                            + "\n" + response.body()
+
             );
         }
 
@@ -247,6 +247,7 @@ public class MapTools {
     private JsonNode getRoute(Coordinates start, Coordinates end)
             throws IOException, InterruptedException {
 
+        checkForApiKey();
         String requestBody =
                 "{ \"coordinates\": [[" +
                         start.getLongitude() + "," + start.getLatitude() +
@@ -269,7 +270,7 @@ public class MapTools {
 
         if (response.statusCode() != 200) {
 
-            throw new IOException("Could not get driving directions.");
+            throw new IOException("Could not get driving directions (HTTP " + response.statusCode() + "). Check MAP_API_KEY and your API quota.");
         }
 
         return objectMapper
@@ -348,7 +349,7 @@ public class MapTools {
         );
 
         if (response.statusCode() != 200) {
-            throw new IOException("Could not get the driving route.");
+            throw new IOException("Could not get the driving route (HTTP " + response.statusCode() + "). Check MAP_API_KEY and your API quota.");
         }
 
         JsonNode points = objectMapper
@@ -358,6 +359,9 @@ public class MapTools {
                 .path("geometry")
                 .path("coordinates");
 
+        if (!points.isArray() || points.size() < 2) {
+            throw new IOException("No driving route was found between these addresses.");
+        }
         ArrayList<Coordinates> routePoints = new ArrayList<>();
 
         for (JsonNode point : points) {
