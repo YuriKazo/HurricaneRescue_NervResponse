@@ -94,7 +94,7 @@ public class MapTools {
                 .readTree(response.body())
                 .path("features");
 
-        JsonNode bestResult = findBestResult(features);
+        JsonNode bestResult = findBestResult(features, address);
 
         return readCoordinates(bestResult);
     }
@@ -162,27 +162,31 @@ public class MapTools {
         return directions;
     }
 
-    /**
-     * Finds the best version of a coordinate. Based on the address we might not 
-     * be able to find the exact house, but maybe the city
-     * @param featuresThe information about the street address
-     * @return The node representation of the closest address
-     * @throws IOException
-     */
-    private JsonNode findBestResult(JsonNode features) throws IOException {
-        if (!features.isArray() || features.isEmpty()) {
-            throw new IOException("No location was found.");
-        }
-
-        for (JsonNode result : features) {
-            String layer = result.path("properties").path("layer").asText();
-
-            if (layer.equals("address")) {
-                return result;
+    /** Do not substitute a city, street centroid or interpolated address for a precise address. */
+    private JsonNode findBestResult(JsonNode features, Address address) throws IOException {
+        JsonNode selected = null;
+        if (features.isArray()) {
+            for (JsonNode result : features) {
+                JsonNode p = result.path("properties");
+                if (!GeocodingPolicy.isPreciseMatch(address.toString(),
+                        p.path("layer").asText(), p.path("match_type").asText(),
+                        p.path("accuracy").asText(), p.path("confidence").asDouble(),
+                        p.path("housenumber").asText(), p.path("postalcode").asText(),
+                        p.path("region_a").asText())) continue;
+                Coordinates coords = readCoordinates(result);
+                if (selected != null) {
+                    Coordinates previous = readCoordinates(selected);
+                    if (GeocodingPolicy.distanceMeters(previous.getLatitude(), previous.getLongitude(),
+                            coords.getLatitude(), coords.getLongitude()) > 100) {
+                        throw new IOException("Address is ambiguous: " + address
+                                + ". Include the building number, city, state and ZIP.");
+                    }
+                } else selected = result;
             }
         }
-
-        return features.get(0);
+        if (selected == null) throw new IOException("No precise address match for: " + address
+                + ". Enter the full real address. Approximate city/street results were rejected.");
+        return selected;
     }
 
     /**
@@ -198,9 +202,11 @@ public class MapTools {
             throw new IOException("Coordinates were missing.");
         }
 
+        if (!coordinates.get(0).isNumber() || !coordinates.get(1).isNumber())
+            throw new IOException("Invalid coordinates returned by geocoder.");
         double longitude = coordinates.get(0).asDouble();
         double latitude = coordinates.get(1).asDouble();
-
+        validateCoordinates(new Coordinates(latitude, longitude));
         return new Coordinates(latitude, longitude);
     }
 
@@ -317,6 +323,31 @@ public class MapTools {
         );
     }
 
+    /** Route to a selected shelter's stored coordinates, without geocoding its display name. */
+    public DrivingRoute getDrivingRoute(Address start, Location destination)
+            throws IOException, InterruptedException {
+        Coordinates origin = getCoordinates(start);
+        Coordinates target = new Coordinates(destination.getLatitudeCoord(), destination.getLongitudeCoord());
+        return new DrivingRoute(new Location(origin.getLongitude(), origin.getLatitude(), start.getZip()),
+                destination, getRoutePoints(origin, target));
+    }
+
+    /** Route between the very same coordinates used for shelter markers. No geocoding. */
+    public DrivingRoute getDrivingRoute(Location start, Location destination)
+            throws IOException, InterruptedException {
+        Location origin = new Location(start.getLongitudeCoord(), start.getLatitudeCoord(), start.getZip());
+        Location target = new Location(destination.getLongitudeCoord(), destination.getLatitudeCoord(), destination.getZip());
+        Coordinates from = new Coordinates(origin.getLatitudeCoord(), origin.getLongitudeCoord());
+        Coordinates to = new Coordinates(target.getLatitudeCoord(), target.getLongitudeCoord());
+        return new DrivingRoute(origin, target, getRoutePoints(from, to));
+    }
+
+    private void validateCoordinates(Coordinates point) throws IOException {
+        if (!Double.isFinite(point.getLatitude()) || !Double.isFinite(point.getLongitude())
+                || Math.abs(point.getLatitude()) > 90 || Math.abs(point.getLongitude()) > 180)
+            throw new IOException("Invalid latitude or longitude. Check the shelter data.");
+    }
+
     /**
      * Determines all the points to show on the route to be plotted on a map
      * @param start The address to begin on as a coordinate
@@ -328,6 +359,9 @@ public class MapTools {
     private ArrayList<Coordinates> getRoutePoints(Coordinates start,Coordinates end
     ) throws IOException, InterruptedException {
 
+        checkForApiKey();
+        validateCoordinates(start);
+        validateCoordinates(end);
         String requestBody =
                 "{ \"coordinates\": [[" +
                         start.getLongitude() + "," + start.getLatitude() +
