@@ -60,7 +60,7 @@ public class DataLoader extends DataConstants{
                 if (userType.equals("VICTIM")) {
                     boolean pets = (boolean) accountJson.get(DataConstants.VICTIM_PETS);
                     ArrayList<Disabilities> disabilities = (ArrayList<Disabilities>) accountJson.get(DataConstants.VICTIM_DISABILITIES);
-                    Account assignedRescuer = (Account) accountJson.get(DataConstants.VICTIM_ASSIGNED_RESCUER);
+                    Account assignedRescuer = null; // Linked after all accounts have loaded.
                     
                     accounts.add(new Victim(accountId, userFirstName, userEmail, userLastName, userPassword, userPhoneNumber, userSavedLocations, userSavedAccounts, userEmergencyContacts, userCurrentLocations, pets, disabilities, assignedRescuer));
                 }
@@ -89,6 +89,16 @@ public class DataLoader extends DataConstants{
                 }
                 
 
+            }
+            for (int i = 0; i < accounts.size(); i++) {
+                if (!(accounts.get(i) instanceof Victim)) continue;
+                JSONObject data = (JSONObject) accountsArray.get(i);
+                Object rescuerId = data.get(DataConstants.VICTIM_ASSIGNED_RESCUER);
+                if (rescuerId == null) continue;
+                for (Account candidate : accounts) {
+                    if (candidate instanceof Volunteer && candidate.getID().toString().equals(rescuerId.toString()))
+                        ((Victim) accounts.get(i)).setAssignedRescuer((Volunteer) candidate);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -173,7 +183,10 @@ public class DataLoader extends DataConstants{
                     wantedAbilities.add(Abilities.valueOf(ability.toString()));
                 }
 
-                reliefRequests.add(new ReliefRequest(requestID, requestorID, status,requestDescription, priorityLevel, location, victimCount, wantedAbilities));
+                ReliefRequest request = new ReliefRequest(requestID, requestorID, status, requestDescription,
+                        priorityLevel, location, victimCount, wantedAbilities);
+                request.setAddress((String) reliefRequestJson.get(DataConstants.REQUEST_ADDRESS));
+                reliefRequests.add(request);
                 
             }
 

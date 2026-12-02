@@ -1,6 +1,8 @@
 package com.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import javafx.scene.control.CheckBox;
 
 import javafx.scene.Node;
 
@@ -15,6 +17,10 @@ import javafx.scene.control.Button;
 import javafx.beans.binding.Bindings;
 
 public class ViewRequestVictimController {
+    @FXML private VBox requestContainer;
+    @FXML private CheckBox showAllRequests;
+    @FXML private Label lbl_request_message;
+
 
     @FXML private VBox navHomeBox, navMapBox, navRRBox, navLoginBox, navSignUpBox, navViewRequestsBox, navFindShelterBox, navLogOutBox, navProfileBox, navMySheltersBox;
 
@@ -43,6 +49,8 @@ public class ViewRequestVictimController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
+
+        showRequests();
 
     }
 
@@ -104,6 +112,7 @@ public class ViewRequestVictimController {
         ReliefApplication app = ReliefApplication.getInstance();
         app.logout();
         Session.setRole(null);
+        App.setRoot("home");
     }
 
     @FXML 
@@ -111,8 +120,38 @@ public class ViewRequestVictimController {
         App.setRoot("profile");
     }
     
-    @FXML 
-    private void closeRequest() throws IOException {
+    @FXML
+    private void showRequests() {
+        ReliefApplication app = ReliefApplication.getInstance();
+        ArrayList<ReliefRequest> requests;
+        if (showAllRequests.isSelected()) requests = app.getAllRequests();
+        else requests = app.getMyRequests();
+        requestContainer.getChildren().clear();
+        lbl_request_message.setText("");
+        if (requests.isEmpty()) {
+            lbl_request_message.setText("No requests to display. Use Show all requests to see the full list.");
+            return;
+        }
+        for (ReliefRequest request : requests) {
+            Runnable complete = null;
+            Account account = app.viewAccount();
+            if (account instanceof Victim && account.getID().equals(request.getRequestorID())
+                    && request.getStatus() != Status.COMPLETED) {
+                complete = () -> completeRequest(request);
+            }
+            try {
+                requestContainer.getChildren().add(RequestCardController.create(request, null, complete));
+            } catch (IOException e) {
+                lbl_request_message.setText("Unable to open requestcard.fxml. Rebuild the project.");
+            }
+        }
+    }
 
+    private void completeRequest(ReliefRequest request) {
+        if (!ReliefApplication.getInstance().completeOwnRequest(request.getID())) {
+            lbl_request_message.setText("Unable to complete this request.");
+            return;
+        }
+        showRequests();
     }
 }
