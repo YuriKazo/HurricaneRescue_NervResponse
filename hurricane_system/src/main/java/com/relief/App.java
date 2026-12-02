@@ -24,6 +24,11 @@ public class App extends Application {
         scene = new Scene(scaled(loadFXML("home")), 1600 * SCALE, 900 * SCALE);
         stage.setScene(scene);
         stage.setResizable(false);
+        stage.setOnCloseRequest(event -> {
+            com.model.ReliefApplication app = com.model.ReliefApplication.getInstance();
+            if (app.viewAccount() != null) app.saveAccount(app.viewAccount().getID());
+            app.logout();
+        });
         stage.show();
     }
 

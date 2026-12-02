@@ -3,6 +3,9 @@ package com.model;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -36,15 +39,7 @@ public static boolean saveAccounts(){
         jsonAccounts.add(getAccountJSON(accounts.get(i)));
     }
 
-    try (FileWriter file = new FileWriter(getFileWritingPath(ACCOUNT_TEMP_FILE_NAME, ACCOUNT_TEMP_FILE_NAME_JUNIT))){
-        file.write(jsonAccounts.toJSONString());
-        file.flush();
-
-    } catch (IOException e){
-        e.printStackTrace();
-    }
-
-    return true;
+    return writeJSON(jsonAccounts, ACCOUNT_FILE_NAME, ACCOUNT_TEMP_FILE_NAME, ACCOUNT_TEMP_FILE_NAME_JUNIT);
 }
 
 /**
@@ -79,7 +74,6 @@ private static JSONObject getAccountJSON(Account account) {
     JSONArray contacts = new JSONArray();
     for(String contact: account.getEmergencyContact())
         contacts.add(contact);
-    contacts.addAll(account.getEmergencyContact());
     accountDetails.put(ACCOUNT_EMERGENCY_CONTACT, contacts);
     accountDetails.put(ACCOUNT_TYPE, account.getAccountType().name());
 
@@ -93,7 +87,7 @@ private static JSONObject getAccountJSON(Account account) {
         }
         accountDetails.put(VICTIM_DISABILITIES, disabilites);
         
-        accountDetails.put(VICTIM_ASSIGNED_RESCUER, ((Victim)account).getAssignedRescuer() != null ? ((Victim)account).getID().toString() : null);
+        accountDetails.put(VICTIM_ASSIGNED_RESCUER, ((Victim)account).getAssignedRescuer() != null ? ((Victim)account).getAssignedRescuer().getID().toString() : null);
     }
     else if(account.getAccountType() == AccountType.VOLUNTEER){
         ArrayList<Abilities> tempAbilities = (((Volunteer)account).getAbilities());
@@ -143,14 +137,7 @@ public static boolean saveShelters(){
         jsonShelters.add(getShelterJSON(shelters.get(i)));
     }
 
-    try (FileWriter file = new FileWriter(getFileWritingPath(SHELTER_TEMP_FILE_NAME, SHELTER_TEMP_FILE_NAME_JUNIT))){
-        file.write(jsonShelters.toJSONString());
-        file.flush();
-
-    } catch (IOException e){
-        e.printStackTrace();
-    }
-    return true;
+    return writeJSON(jsonShelters, SHELTER_FILE_NAME, SHELTER_TEMP_FILE_NAME, SHELTER_TEMP_FILE_NAME_JUNIT);
 }
 
 /**
@@ -211,14 +198,7 @@ public static boolean saveReliefRequests(){
         jsonRequests.add(getRequestJSON(requests.get(i)));
     }
 
-    try (FileWriter file = new FileWriter(getFileWritingPath(REQUEST_TEMP_FILE_NAME, REQUEST_TEMP_FILE_NAME_JUNIT))){
-        file.write(jsonRequests.toJSONString());
-        file.flush();
-
-    } catch (IOException e){
-        e.printStackTrace();
-    }
-    return true;
+    return writeJSON(jsonRequests, REQUEST_FILE_NAME, REQUEST_TEMP_FILE_NAME, REQUEST_TEMP_FILE_NAME_JUNIT);
 }
 
 /**
@@ -229,9 +209,10 @@ public static boolean saveReliefRequests(){
 private static JSONObject getRequestJSON(ReliefRequest request){
     JSONObject requestDetails = new JSONObject();
     requestDetails.put(REQUEST_ID, request.getID().toString());
-    requestDetails.put(REQUESTOR_ID, request.getRequestorID().toString());
-    requestDetails.put(REQUEST_PRIORITY_LEVEL, request.getPriorityLevel().name());
+    requestDetails.put(REQUESTOR_ID, request.getRequestorID() == null ? null : request.getRequestorID().toString());
+    requestDetails.put(REQUEST_PRIORITY_LEVEL, request.getPriorityLevel() == null ? null : request.getPriorityLevel().name());
     requestDetails.put(REQUEST_DESCRIPTION, request.getRequestDescription());
+    requestDetails.put(REQUEST_ADDRESS, request.getAddress());
     requestDetails.put(REQUEST_LOCATION, getLocationJSON(request.getLocation()));
     requestDetails.put(REQUEST_STATUS, request.getStatus().name());
     requestDetails.put(REQUEST_VICTIM_COUNT, request.getVictimCount());
@@ -242,6 +223,21 @@ private static JSONObject getRequestJSON(ReliefRequest request){
     }
     requestDetails.put(REQUEST_WANTED_ABILITIES, abilities);
     return requestDetails;
+}
+
+// Keep the test fixture files separate from the runtime JSON files.
+private static boolean writeJSON(JSONArray data, String fileName, String tempName, String testTempName) {
+    String tempPath = getFileWritingPath(tempName, testTempName);
+    try {
+        try (FileWriter writer = new FileWriter(tempPath)) {
+            writer.write(data.toJSONString());
+        }
+        if (!isJUnitTest()) Files.copy(Path.of(tempPath), Path.of(fileName), StandardCopyOption.REPLACE_EXISTING);
+        return true;
+    } catch (IOException e) {
+        e.printStackTrace();
+        return false;
+    }
 }
 
 private static String getFileWritingPath(String PATH_NAME, String JUNIT_PATH_NAME) {

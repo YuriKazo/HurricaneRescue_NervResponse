@@ -63,7 +63,7 @@ public class ReliefRequestList {
     public ArrayList<ReliefRequest> getUserReliefRequests(UUID id) {
         ArrayList<ReliefRequest> toReturn = new ArrayList<>();
         for (ReliefRequest request : requests) {
-            if (request.getID().equals(id))
+            if (id != null && id.equals(request.getRequestorID()))
                 toReturn.add(request);
         }
         return toReturn;
@@ -113,7 +113,7 @@ public class ReliefRequestList {
             rankedRequests.add(rankedRequest);
 
             for(Abilities ability: request.getWantedAbilities()){
-                if(volunteerAbilities.contains(ability)){
+                if(volunteerAbilities != null && volunteerAbilities.contains(ability)){
                     rankedRequest.addMatchedAbility(ability);
                 }
             }

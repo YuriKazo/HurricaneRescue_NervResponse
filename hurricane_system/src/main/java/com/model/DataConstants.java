@@ -51,6 +51,7 @@ public abstract class DataConstants {
 
     protected static final String REQUEST_ID = "requestID";
     protected static final String REQUESTOR_ID = "requestorID";
+    protected static final String REQUEST_ADDRESS = "address";
     protected static final String REQUEST_DESCRIPTION = "requestDescription";
     protected static final String REQUEST_LOCATION = "location";
     protected static final String REQUEST_PRIORITY_LEVEL = "priorityLevel";
