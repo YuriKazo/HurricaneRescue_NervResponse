@@ -9,17 +9,27 @@ import com.model.*;
 
 import javafx.beans.binding.BooleanBinding;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.beans.binding.Bindings;
+import java.util.UUID;
+
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.text.Font;
 
 
 public class ProfileController {
 
-    @FXML private VBox navHomeBox, navMapBox, navRRBox, navLoginBox, navSignUpBox, navViewRequestsBox, navFindShelterBox, navLogOutBox, navProfileBox, navMySheltersBox;
+    @FXML private VBox navHomeBox, navMapBox, navRRBox, navLoginBox, navSignUpBox, navViewRequestsBox, navFindShelterBox, navLogOutBox, navProfileBox, navMySheltersBox, FriendList, contactList;
 
     @FXML private Button navRRButton;
+
+    @FXML private Label idLabel, typeLabel;
 
     @FXML
     public void initialize() {
@@ -45,6 +55,68 @@ public class ProfileController {
         return "";
         }, Session.roleProperty()));
 
+        setEmergencyContactBox();
+        setIDandType();
+        setFriendsBox();
+    }
+
+    private void setIDandType() {
+        ReliefApplication app = ReliefApplication.getInstance();
+        Account account = app.viewAccount();
+        idLabel.setText("Account ID: " + account.getID().toString());
+        typeLabel.setText("Account Type: " + account.getAccountType().toString());
+    }
+
+    private void setFriendsBox() {
+        try {
+            ReliefApplication app = ReliefApplication.getInstance();
+
+            for (UUID id : app.viewAccount().getSavedAccounts()) {
+                
+                Account account = app.viewAccount(id);
+                Label nameLabel = new Label(account.getFirstName() + " " + account.getLastName());
+                nameLabel.setFont(Font.font("Bold", 18));
+                Region space2 = new Region();
+                HBox.setHgrow(space2, Priority.ALWAYS);
+                Label emailLabel = new Label(account.getEmail());
+                emailLabel.setFont(Font.font("Bold", 18));
+                Region space4 = new Region();
+                space4.setPrefWidth(10);
+                Label phoneLabel = new Label(account.getPhoneNumber());
+                phoneLabel.setFont(Font.font("Bold", 18));
+                Region space3 = new Region();
+                space3.setPrefWidth(20);
+
+                HBox row = new HBox(nameLabel, space2, emailLabel, space4, phoneLabel, space3);
+                row.setAlignment(Pos.CENTER_LEFT);
+                row.setPadding(new Insets(0, 25, 0, 25));
+                FriendList.getChildren().add(row);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void setEmergencyContactBox() {
+        try {
+            ReliefApplication app = ReliefApplication.getInstance();
+
+            for (String contact : app.viewAccount().getEmergencyContact()) {
+               
+                
+                Label nameLabel = new Label();
+                nameLabel.setText(contact);
+                nameLabel.setFont(Font.font("Bold", 18));
+                nameLabel.setAlignment(Pos.CENTER);
+
+                HBox row = new HBox(nameLabel);
+                row.setAlignment(Pos.CENTER);
+                row.setPadding(new Insets(0, 25, 0, 25));
+                contactList.getChildren().add(row);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {
@@ -52,6 +124,15 @@ public class ProfileController {
         node.managedProperty().bind(condition);
     }
 
+    @FXML 
+    private void addFriend() throws IOException {
+        
+    }
+
+    @FXML
+    private void removeFriend() throws IOException {
+        
+    }
 
     @FXML
     private void goToHome() throws IOException {

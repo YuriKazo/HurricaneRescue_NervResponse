@@ -16,7 +16,7 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
-    private static final double SCALE = 1;
+    private static final double SCALE = .8;
 
 
     @Override

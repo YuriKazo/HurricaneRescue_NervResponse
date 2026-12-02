@@ -193,9 +193,9 @@
                         </ImageView>
                      </children>
                   </AnchorPane>
-                  <Button fx:id="SignUpVictim" layoutX="448.0" layoutY="344.75" onAction="#selectVictim" prefHeight="48.0" prefWidth="300.0" text="Victim" />
-                  <Button fx:id="SignUpVolunteer" layoutX="448.0" layoutY="529.5" onAction="#selectVolunteer" prefHeight="48.0" prefWidth="300.0" text="Volunteer" />
-                  <Button fx:id="SignUpAdmin" layoutX="448.0" layoutY="714.25" onAction="#selectAdmin" prefHeight="48.0" prefWidth="300.0" text="Admin" />
+                  <Button fx:id="SignUpVictim" layoutX="448.0" layoutY="380.0" onAction="#selectVictim" prefHeight="48.0" prefWidth="300.0" text="Victim" />
+                  <Button fx:id="SignUpVolunteer" layoutX="448.0" layoutY="513.0" onAction="#selectVolunteer" prefHeight="48.0" prefWidth="300.0" text="Volunteer" />
+                  <Button fx:id="SignUpAdmin" layoutX="448.0" layoutY="640.0" onAction="#selectAdmin" prefHeight="48.0" prefWidth="300.0" text="Admin" />
                </children>
             </Pane>
          </children>

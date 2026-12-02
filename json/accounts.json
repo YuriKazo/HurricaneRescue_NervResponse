@@ -8,7 +8,7 @@
     "password": "stormcat7",
     "phoneNumber": "123-456-7891",
     "savedLocations": [],
-    "savedAccounts": ["a1b2c3d4-0002-4bbb-9c11-000000000002", "a1b2c3d4-0002-4bbb-9c11-000000000004"],
+    "savedAccounts": ["a1b2c3d4-0002-4bbb-9c11-000000000002"],
     "emergencyContact": ["803-555-9911"],
     "currentLocation": {
       "longitude": -80.9401,
