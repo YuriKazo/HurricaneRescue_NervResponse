@@ -11,7 +11,7 @@ import com.location.MapTools;
 public class RankedRequest {
     private ReliefRequest request;
     private double score;
-    private double distance = 0;
+    private double distance = Double.POSITIVE_INFINITY;
     private ArrayList<Abilities> matchedAbilities = new ArrayList<>();
 
     /**
@@ -53,8 +53,12 @@ public class RankedRequest {
      * @param location The location of the volunteer
      */
     public void checkDistance(Location location){
+        distance = Double.POSITIVE_INFINITY;
+        if (location == null || request.getLocation() == null
+                || !location.hasCoordinates() || !request.getLocation().hasCoordinates()) return;
         try{
             double distanceMeters = MapTools.getInstance().getDrivingDistance(location, request.getLocation());
+            if (!Double.isFinite(distanceMeters) || distanceMeters < 0) return;
             score -= distanceMeters*0.1;
             distance = distanceMeters/1609.344;
         }
@@ -67,7 +71,12 @@ public class RankedRequest {
      * between the volunteer and request
      * @return the recommendation message, or an empty string if there are no matching abilities
      */
+    public double getDistance() {
+        return distance;
+    }
+
     public String getMessage(){
+        if (!Double.isFinite(distance)) return "Distance unavailable. Address/ZIP only or map service unavailable.";
         if(matchedAbilities.size()<1)
             return "Distance: " + Math.floor(distance*100)/100.0 + " miles.";
         StringBuilder stringBuilder = new StringBuilder();

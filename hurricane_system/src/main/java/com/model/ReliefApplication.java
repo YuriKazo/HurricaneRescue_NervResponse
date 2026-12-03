@@ -69,6 +69,61 @@ public class ReliefApplication {
 		}
 	}
 
+    // A typed address/area and ZIP are enough. No geocoding is needed to ask for help.
+    public boolean submitReliefRequest(String description, PriorityLevel priority, int people,
+            ArrayList<Abilities> abilities, String address, String zip) {
+        if (!(currentAccount instanceof Victim) || description == null || description.isBlank()
+                || priority == null || zip == null || !zip.matches("\\d{5}") || people < 1) return false;
+        ReliefRequest request = new ReliefRequest(description.trim(), priority,
+                new Location(0, 0, zip), people, currentAccount.getID(),
+                abilities == null ? new ArrayList<>() : new ArrayList<>(abilities));
+        request.setAddress(address);
+        reliefRequestList.getRequests().add(request);
+        if (reliefRequestList.saveReliefRequest()) return true;
+        reliefRequestList.getRequests().remove(request);
+        return false;
+    }
+
+    public ArrayList<ReliefRequest> getAllRequests() {
+        if (!isLoggedIn()) return new ArrayList<>();
+        return new ArrayList<>(reliefRequestList.getRequests());
+    }
+
+    public ArrayList<ReliefRequest> getMyRequests() {
+        ArrayList<ReliefRequest> result = new ArrayList<>();
+        if (!isLoggedIn()) return result;
+        for (ReliefRequest request : reliefRequestList.getRequests()) {
+            if (currentAccount.getID().equals(request.getRequestorID())) result.add(request);
+            else if (currentAccount instanceof Volunteer) {
+                ReliefRequest target = ((Volunteer) currentAccount).getCurrentTarget();
+                if (target != null && target.getID().equals(request.getID())) result.add(request);
+            }
+        }
+        return result;
+    }
+
+    public boolean completeOwnRequest(UUID id) {
+        ReliefRequest request = reliefRequestList.getReliefRequest(id);
+        if (!(currentAccount instanceof Victim) || request == null
+                || !currentAccount.getID().equals(request.getRequestorID())) return false;
+        Status previous = request.getStatus();
+        request.markComplete();
+        if (!reliefRequestList.saveReliefRequest()) {
+            request.changeRequestStatus(previous);
+            return false;
+        }
+        for (Account account : accountList.getUsers()) {
+            if (account instanceof Volunteer) {
+                Volunteer volunteer = (Volunteer) account;
+                if (volunteer.getCurrentTarget() != null && volunteer.getCurrentTarget().getID().equals(id))
+                    volunteer.setCurrentTarget(null);
+            }
+        }
+        ((Victim) currentAccount).setAssignedRescuer(null);
+        accountList.saveAccount();
+        return true;
+    }
+
 	/**
 	 * Logs in the account matching the given email and password and records whether
 	 * it is an admin or a volunteer
@@ -308,6 +363,7 @@ public class ReliefApplication {
 	 * @return A list of ranked requests
 	 */
 	public ArrayList<RankedRequest> viewRequests(){
+        if (!isLoggedIn()) return new ArrayList<>();
 		if(currentAccount.getAccountType() != AccountType.VOLUNTEER){
 			ArrayList<RankedRequest> rankedRequests = new ArrayList<>();
 			for(ReliefRequest request: reliefRequestList.getReliefRequest())
@@ -456,17 +512,25 @@ public class ReliefApplication {
 	 * setting its status to accepted. Volunteer only.
 	 * @param id The id of the request to accept
 	 */
-	public void acceptRequest(UUID id) {
-		if (!volunteerFlag) return;
-
-		ReliefRequest request = reliefRequestList.getReliefRequest(id);
-		if (request == null) return;
-
-		currentRequest = request;
-		currentRequest.changeRequestStatus(Status.ACCEPTED);
-		
-		reliefRequestList.saveReliefRequest();
-	}
+    public boolean acceptRequest(UUID id) {
+        if (!(currentAccount instanceof Volunteer)) return false;
+        ReliefRequest request = reliefRequestList.getReliefRequest(id);
+        Volunteer volunteer = (Volunteer) currentAccount;
+        if (request == null || request.getStatus() != Status.NOT_ACCEPTED) return false;
+        if (volunteer.getCurrentTarget() != null
+                && volunteer.getCurrentTarget().getStatus() != Status.COMPLETED) return false;
+        request.changeRequestStatus(Status.ACCEPTED);
+        if (!reliefRequestList.saveReliefRequest()) {
+            request.changeRequestStatus(Status.NOT_ACCEPTED);
+            return false;
+        }
+        currentRequest = request;
+        volunteer.setCurrentTarget(request);
+        Account requestor = accountList.getAccount(request.getRequestorID());
+        if (requestor instanceof Victim) ((Victim) requestor).setAssignedRescuer(volunteer);
+        accountList.saveAccount();
+        return true;
+    }
 
 	/**
 	 * Updates how much water a shelter has left and saves it. Admin only.

@@ -2,7 +2,6 @@ package com.model;
 
 import java.util.ArrayList;
 import java.util.UUID;
-import java.util.ArrayList;
 
 /**
  * A request for help made by a hurricane victim, including what is needed, where,
@@ -11,6 +10,7 @@ import java.util.ArrayList;
  */
 public class ReliefRequest {
     private String requestDescription;
+    private String address = "";
     private PriorityLevel priorityLevel;
     private Location location;
     private Status status;
@@ -59,6 +59,20 @@ public class ReliefRequest {
         this.location = location;
         this.victimCount = victimCount;
         this.wantedAbilities = wantedAbilities;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address == null ? "" : address.trim();
+    }
+
+    public String getLocationText() {
+        if (!address.isBlank()) return address;
+        if (location != null && location.getZip() != null) return "ZIP " + location.getZip();
+        return "Location not supplied";
     }
 
     /**

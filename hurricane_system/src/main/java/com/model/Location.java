@@ -45,6 +45,13 @@ public class Location {
         return zipLocation;
     }
 
+    // New requests may have an address and ZIP without map coordinates.
+    public boolean hasCoordinates() {
+        return Double.isFinite(latitude) && Double.isFinite(longitude)
+                && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+                && !(latitude == 0 && longitude == 0);
+    }
+
     /**
      * Sets the location
      * @param longitude the longitude of a location

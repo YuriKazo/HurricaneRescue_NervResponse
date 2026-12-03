@@ -275,6 +275,21 @@
 #current-button:hover {
     -fx-background-color: #3F78B8;
 }
+/* Request lists and simple shared request card. */
+.request-scroll, .request-scroll > .viewport { -fx-background-color: transparent; }
+.check-box { -fx-text-fill: white; -fx-font-size: 15px; }
+.request-card-expanded { -fx-background-radius: 20px; }
+.disability-choice {
+    -fx-background-color: white; -fx-background-radius: 30px;
+    -fx-border-color: #3B7F99; -fx-border-width: 3px; -fx-border-radius: 30px;
+    -fx-padding: 0 12px;
+}
+.disability-choice .text-field { -fx-border-width: 0; -fx-text-fill: #1E3350; }
+.disability-choice .list-cell { -fx-text-fill: #1E3350; -fx-background-color: white; }
+.disability-choice .list-cell:filled:hover, .disability-choice .list-cell:filled:selected {
+    -fx-background-color: #D7EBF5; -fx-text-fill: #1E3350;
+}
+
 
 .shelter-card {
     -fx-background-color: linear-gradient(to right, rgba(85, 120, 165, 0.95), rgba(135, 185, 220, 0.95));
