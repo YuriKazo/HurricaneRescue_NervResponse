@@ -5,10 +5,12 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -184,62 +186,139 @@
          <children>
             <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
                <children>
-                  <Label fx:id="lbl_welcome" alignment="CENTER" contentDisplay="CENTER" layoutX="374.0" layoutY="36.0" prefHeight="102.0" prefWidth="453.0">
+                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="518.0" layoutY="-7.0" prefHeight="68.0" prefWidth="152.0" text="Find Shelters">
                      <font>
-                        <Font size="30.0" />
+                        <Font size="24.0" />
                      </font>
                   </Label>
-                  <VBox alignment="TOP_CENTER" layoutX="225.0" layoutY="201.0" prefHeight="588.0" prefWidth="725.0">
+                  <Label layoutX="26.0" layoutY="32.0" prefHeight="57.0" prefWidth="287.0" text="Mark Wanted Capabilities ">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <VBox layoutX="26.0" layoutY="80.0" prefHeight="760.0" prefWidth="1135.0">
                      <children>
-                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="hurricane-info-background">
+                        <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Label fx:id="lbl_hurricane_info" prefHeight="197.0" prefWidth="727.0" />
+                              <CheckBox fx:id="checkFood" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" text="Food">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </CheckBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <CheckBox fx:id="checkAllowsPets" mnemonicParsing="false" text="Allows Pets">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </CheckBox>
                            </children>
-                        </VBox>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <CheckBox fx:id="checkWater" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" text="Water">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </CheckBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <CheckBox fx:id="checkMedicalAssistance" mnemonicParsing="false" text="Medical Assistance ">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </CheckBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="15.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                        <HBox alignment="BASELINE_LEFT" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Starting Address Information">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets right="20.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <Label fx:id="errorLabel" textFill="RED">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="Street Address">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="streetAddress" prefHeight="25.0" prefWidth="341.0" promptText="Enter Street Address" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="28.0" prefWidth="228.0">
+                                 <children>
+                                    <Label text="City">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="city" prefHeight="25.0" prefWidth="341.0" promptText="Enter City" />
+                                 </children>
+                              </VBox>
+                              <HBox prefHeight="58.0" prefWidth="50.0" />
+                              <VBox prefHeight="28.0" prefWidth="228.0">
+                                 <children>
+                                    <Label text="State">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="state" prefHeight="25.0" prefWidth="341.0" promptText="Enter State" />
+                                 </children>
+                              </VBox>
+                              <HBox prefHeight="58.0" prefWidth="50.0" />
+                              <VBox prefHeight="28.0" prefWidth="228.0">
+                                 <children>
+                                    <Label text="ZIP Code">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="zipCode" prefHeight="25.0" prefWidth="341.0" promptText="Enter ZIP Code" />
+                                 </children>
+                              </VBox>
+                              <HBox prefHeight="58.0" prefWidth="50.0" />
+                              <Button fx:id="buttonFilter" alignment="CENTER" mnemonicParsing="false" onAction="#filterShelters" prefHeight="85.0" prefWidth="266.0" text="Filter">
+                                 <font>
+                                    <Font size="40.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets top="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets top="5.0" />
+                           </padding>
+                        </HBox>
+                        <HBox prefHeight="14.0" prefWidth="1135.0">
+                           <padding>
+                              <Insets bottom="20.0" left="900.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                        <Separator prefHeight="7.0" prefWidth="854.0" />
+                        <Label prefHeight="57.0" prefWidth="287.0" text="Shelters:">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <VBox fx:id="shelterContainer" prefHeight="421.0" prefWidth="1115.0" />
                      </children>
                   </VBox>
-                  <Label layoutX="516.0" layoutY="45.0" prefHeight="68.0" prefWidth="152.0" text="Find Shelters">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="114.0" layoutY="160.0" prefHeight="57.0" prefWidth="287.0" text="Mark Wanted Capabilities ">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <CheckBox fx:id="checkFood" layoutX="114.0" layoutY="240.0" mnemonicParsing="false" text="Food">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </CheckBox>
-                  <CheckBox fx:id="checkWater" layoutX="114.0" layoutY="300.0" mnemonicParsing="false" text="Water">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </CheckBox>
-                  <CheckBox fx:id="checkMedicalAssistance" layoutX="114.0" layoutY="360.0" mnemonicParsing="false" text="Medical Assistance ">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </CheckBox>
-                  <CheckBox fx:id="checkAllowsPets" layoutX="370.0" layoutY="240.0" mnemonicParsing="false" text="Allows Pets">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </CheckBox>
-                  <Separator layoutX="164.0" layoutY="460.0" prefHeight="7.0" prefWidth="854.0" />
-                  <Label layoutX="114.0" layoutY="500.0" prefHeight="57.0" prefWidth="287.0" text="Shelters:">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Button fx:id="buttonFilter" layoutX="762.0" layoutY="299.0" mnemonicParsing="false" prefHeight="85.0" prefWidth="266.0" text="Filter">
-                     <font>
-                        <Font size="40.0" />
-                     </font>
-                  </Button>
-                  <VBox fx:id="ShelterContainer" layoutX="111.0" layoutY="567.0" prefHeight="110.0" prefWidth="1012.0" />
                </children>
             </Pane>
          </children>

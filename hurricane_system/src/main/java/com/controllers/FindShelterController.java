@@ -1,28 +1,43 @@
 package com.controllers;
 
 import java.io.IOException;
-
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 import javafx.scene.Node;
 
 import com.relief.App;
+import com.location.Address;
+import com.location.Coordinates;
 import com.model.*;
 
 import javafx.beans.binding.BooleanBinding;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.beans.binding.Bindings;
 
 public class FindShelterController {
 
     @FXML private VBox navHomeBox, navMapBox, navRRBox, navLoginBox, navSignUpBox, navViewRequestsBox, navFindShelterBox, navLogOutBox, navProfileBox, navMySheltersBox;
 
+    @FXML private VBox shelterContainer;
+
     @FXML private Button navRRButton;
 
+    @FXML private CheckBox checkFood, checkWater, checkAllowsPets, checkMedicalAssistance;
+
+    @FXML private Label errorLabel;
+
+    @FXML private TextField streetAddress, city, state, zipCode;
+
+    private ReliefApplication reliefApplication = ReliefApplication.getInstance();
     @FXML
     public void initialize() {
-        
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -110,4 +125,54 @@ public class FindShelterController {
         App.setRoot("profile");
     }
  
+    @FXML
+    void filterShelters(ActionEvent event) {
+        ArrayList<Capabilities> capabilties = new ArrayList<>();
+        if (checkFood.isSelected()) capabilties.add(Capabilities.FOOD);
+        if (checkWater.isSelected()) capabilties.add(Capabilities.WATER);
+        if (checkAllowsPets.isSelected()) capabilties.add(Capabilities.PETS_ALLOWED);
+        if (checkMedicalAssistance.isSelected()) capabilties.add(Capabilities.MEDICAL_ASSISTANCE);
+
+        if (streetAddress.getText().isBlank() ||
+            city.getText().isBlank() ||
+            state.getText().isBlank() ||
+            zipCode.getText().isBlank()){
+                errorLabel.setText("Please fill in all required fields");
+                return;
+            }
+        
+        try{
+            Address address = new Address(streetAddress.getText(), city.getText(), state.getText(), zipCode.getText());
+            Coordinates coordinates = address.getCoordinates();
+            Location location = new Location(coordinates.getLongitude(), coordinates.getLatitude(), zipCode.getText());
+            ArrayList<ShelterDistance> shelters = reliefApplication.viewSuitableShelters(0, capabilties, location );
+            for(ShelterDistance shelterDistance : shelters){
+                Shelter shelter = shelterDistance.shelter();
+                HBox hbox = new HBox();
+                Label street = new Label("Address: " + shelter.getStreet());
+                Label occupancy = new Label("Occupancy: " + String.valueOf(shelter.getCurrentOccupancy()) + "/" + String.valueOf(shelter.getTotalOccupancy()));
+
+                hbox.getChildren().add(street);
+                hbox.getChildren().add(occupancy);
+
+                String shelterCapabilties = shelter.getCapabilities().stream()
+                        .map(Enum::name)
+                        .collect(Collectors.joining(", "));
+                Label capabiltiesLabel = new Label(shelterCapabilties);
+                hbox.getChildren().add(capabiltiesLabel);
+
+                double distanceMiles = shelterDistance.distance() / 1609.344;
+                Label distanceLabel = new Label(String.format("Distance: %.1f miles", distanceMiles));                
+                hbox.getChildren().add(distanceLabel);
+
+                
+                hbox.getStyleClass().add("shelter-card");
+                shelterContainer.getChildren().add(hbox);
+            }
+
+        } catch(Exception e){
+            e.printStackTrace();
+            errorLabel.setText(e.getMessage());
+        }
+    }
 }

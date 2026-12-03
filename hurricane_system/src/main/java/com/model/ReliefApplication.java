@@ -251,6 +251,18 @@ public class ReliefApplication {
 	}
 
 	/**
+	 * Gets all suitable shelters based on avaliable space and wanted capabilties, sorted by nearest shelter
+	 * @param victimCount The number of people who need space
+	 * @param capabilties The capabilties the shelter must have
+	 * @param location The location used to determine distance from a shelter to that location
+	 * @return The suitable shelters ordered by nearest to furtherest, or null if no suitable shelters
+	 */
+	public ArrayList<ShelterDistance> viewSuitableShelters(int victimCount, ArrayList<Capabilities> capabilties, Location location){
+		ArrayList<Shelter> shelters = shelterList.getSuitableShelters(victimCount, capabilties);
+		return shelterList.sortByNearest(location, shelters);
+	}
+
+	/**
 	 * Gets the relief requests that belong to the logged in user
 	 * @return A list of the user's relief requests
 	 */

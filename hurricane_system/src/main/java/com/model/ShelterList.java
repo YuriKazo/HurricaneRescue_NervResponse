@@ -179,4 +179,33 @@ public class ShelterList {
 		}
 		return nearestShelter;
 	}
+
+	/**
+	 * Sorts shelters from nearest to furtherest by driving distance to a location
+	 * @param location The location to measure from
+	 * @param shelters The shelters that are compared against
+	 * @return A list shelters ordered in ascending distance
+	 */
+	public ArrayList<ShelterDistance> sortByNearest(Location location, ArrayList<Shelter> shelters){
+		if(shelters == null || shelters.size() < 1)
+			return null;
+		ArrayList<ShelterDistance> sortedShelters = new ArrayList<>();
+
+		try{
+		MapTools mapTools = MapTools.getInstance();
+		for(Shelter shelter : shelters){
+			double distance = mapTools.getDrivingDistance(location,shelter.getLocation());
+			sortedShelters.add(new ShelterDistance(shelter,distance));
+		}
+		}
+		catch(Exception e){
+			System.err.println(e);
+		}
+		sortedShelters.sort((shelter1, shelter2) -> Double.compare(shelter1.distance(), shelter2.distance()));
+		// ArrayList<Shelter> result = new ArrayList<>();
+		// for(ShelterDistance shelterDistance: sortedShelters){
+		// 	result.add(shelterDistance.shelter());
+		// }
+		return sortedShelters;
+	}
 }

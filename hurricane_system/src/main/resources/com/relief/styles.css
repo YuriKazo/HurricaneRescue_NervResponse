@@ -275,3 +275,10 @@
 #current-button:hover {
     -fx-background-color: #3F78B8;
 }
+
+.shelter-card {
+    -fx-background-color: linear-gradient(to right, rgba(85, 120, 165, 0.95), rgba(135, 185, 220, 0.95));
+    -fx-background-radius: 20px;
+    -fx-padding: 15;
+    -fx-spacing: 20;
+}
