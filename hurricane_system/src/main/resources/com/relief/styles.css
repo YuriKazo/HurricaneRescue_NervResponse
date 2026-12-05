@@ -294,6 +294,16 @@
 .shelter-card {
     -fx-background-color: linear-gradient(to right, rgba(85, 120, 165, 0.95), rgba(135, 185, 220, 0.95));
     -fx-background-radius: 20px;
+    -fx-alignment: center-left;
     -fx-padding: 15;
+}
+
+.error-label {
+    -fx-text-fill: red;
+}
+
+.find-shelters-vbox {
     -fx-spacing: 20;
 }
+
+.shelter-scroll, .shelter-scroll > .viewport { -fx-background-color: transparent; }

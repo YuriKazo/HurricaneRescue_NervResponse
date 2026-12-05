@@ -2,8 +2,10 @@ package com.controllers;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.stream.Collectors;
 import javafx.scene.Node;
+import javafx.geometry.Insets;
 
 import com.relief.App;
 import com.location.Address;
@@ -29,11 +31,13 @@ public class FindShelterController {
 
     @FXML private Button navRRButton;
 
-    @FXML private CheckBox checkFood, checkWater, checkAllowsPets, checkMedicalAssistance;
+    @FXML private CheckBox checkFood, checkWater, checkAllowsPets, checkMedicalAssistance, checkVetCare;
 
     @FXML private Label errorLabel;
 
     @FXML private TextField streetAddress, city, state, zipCode;
+
+    @FXML private Button filterButton;
 
     private ReliefApplication reliefApplication = ReliefApplication.getInstance();
     @FXML
@@ -127,11 +131,14 @@ public class FindShelterController {
  
     @FXML
     void filterShelters(ActionEvent event) {
+        shelterContainer.getChildren().clear();
+        errorLabel.setText("");
         ArrayList<Capabilities> capabilties = new ArrayList<>();
         if (checkFood.isSelected()) capabilties.add(Capabilities.FOOD);
         if (checkWater.isSelected()) capabilties.add(Capabilities.WATER);
         if (checkAllowsPets.isSelected()) capabilties.add(Capabilities.PETS_ALLOWED);
         if (checkMedicalAssistance.isSelected()) capabilties.add(Capabilities.MEDICAL_ASSISTANCE);
+        if (checkVetCare.isSelected()) capabilties.add(Capabilities.VETERINARY_CARE);
 
         if (streetAddress.getText().isBlank() ||
             city.getText().isBlank() ||
@@ -143,36 +150,54 @@ public class FindShelterController {
         
         try{
             Address address = new Address(streetAddress.getText(), city.getText(), state.getText(), zipCode.getText());
+            if(address.getCoordinates() == null){
+                errorLabel.setText("Invalid Address Information");
+            }
+
             Coordinates coordinates = address.getCoordinates();
             Location location = new Location(coordinates.getLongitude(), coordinates.getLatitude(), zipCode.getText());
             ArrayList<ShelterDistance> shelters = reliefApplication.viewSuitableShelters(0, capabilties, location );
+
+            if (shelters == null || shelters.isEmpty()) {
+                Label noShelters = new Label("No shelters found, try requesting less capabilties.");
+                noShelters.setStyle("-fx-font-size: 24px;");
+                noShelters.setPadding(new Insets(100,0,0,100));
+                shelterContainer.getChildren().add(noShelters);
+            }
+            else
             for(ShelterDistance shelterDistance : shelters){
                 Shelter shelter = shelterDistance.shelter();
                 HBox hbox = new HBox();
-                Label street = new Label("Address: " + shelter.getStreet());
-                Label occupancy = new Label("Occupancy: " + String.valueOf(shelter.getCurrentOccupancy()) + "/" + String.valueOf(shelter.getTotalOccupancy()));
-
+                Label street = new Label(shelter.getStreet());
+                street.setPrefWidth(250);
+                Label occupancy = new Label(String.valueOf(shelter.getCurrentOccupancy()) + "/" + String.valueOf(shelter.getTotalOccupancy()));
+                occupancy.setPrefWidth(150);
                 hbox.getChildren().add(street);
                 hbox.getChildren().add(occupancy);
 
                 String shelterCapabilties = shelter.getCapabilities().stream()
-                        .map(Enum::name)
-                        .collect(Collectors.joining(", "));
+                        .map(capability -> 
+                            Arrays.stream(capability.name().split("_"))
+                                .map(word -> word.charAt(0) + word.substring(1).toLowerCase())
+                                .collect(Collectors.joining(" ")))
+                                .collect(Collectors.joining(", "));
                 Label capabiltiesLabel = new Label(shelterCapabilties);
+                capabiltiesLabel.setPrefWidth(400);
                 hbox.getChildren().add(capabiltiesLabel);
 
                 double distanceMiles = shelterDistance.distance() / 1609.344;
-                Label distanceLabel = new Label(String.format("Distance: %.1f miles", distanceMiles));                
+                Label distanceLabel = new Label(String.format("%.1f miles", distanceMiles));
                 hbox.getChildren().add(distanceLabel);
 
                 
                 hbox.getStyleClass().add("shelter-card");
                 shelterContainer.getChildren().add(hbox);
             }
+            
 
         } catch(Exception e){
-            e.printStackTrace();
-            errorLabel.setText(e.getMessage());
+            System.err.println(e);
+            
         }
     }
 }

@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
@@ -196,9 +197,9 @@
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <VBox layoutX="26.0" layoutY="80.0" prefHeight="760.0" prefWidth="1135.0">
+                  <VBox layoutX="26.0" layoutY="80.0" prefHeight="747.0" prefWidth="1135.0">
                      <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                            <children>
                               <CheckBox fx:id="checkFood" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" text="Food">
                                  <font>
@@ -211,12 +212,18 @@
                                     <Font size="24.0" />
                                  </font>
                               </CheckBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <CheckBox fx:id="checkVetCare" mnemonicParsing="false" text="Veterinary Care">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </CheckBox>
                            </children>
                            <VBox.margin>
                               <Insets bottom="10.0" />
                            </VBox.margin>
                         </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                            <children>
                               <CheckBox fx:id="checkWater" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" text="Water">
                                  <font>
@@ -246,7 +253,7 @@
                               </Label>
                            </children>
                         </HBox>
-                        <Label fx:id="errorLabel" textFill="RED">
+                        <Label fx:id="errorLabel" styleClass="error-label" textFill="RED">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -292,7 +299,7 @@
                                  </children>
                               </VBox>
                               <HBox prefHeight="58.0" prefWidth="50.0" />
-                              <Button fx:id="buttonFilter" alignment="CENTER" mnemonicParsing="false" onAction="#filterShelters" prefHeight="85.0" prefWidth="266.0" text="Filter">
+                              <Button fx:id="filterButton" alignment="CENTER" mnemonicParsing="false" onAction="#filterShelters" prefHeight="85.0" prefWidth="266.0" text="Filter">
                                  <font>
                                     <Font size="40.0" />
                                  </font>
@@ -316,7 +323,31 @@
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <VBox fx:id="shelterContainer" prefHeight="421.0" prefWidth="1115.0" />
+                        <HBox alignment="CENTER_LEFT" prefHeight="17.0" prefWidth="1115.0">
+                           <children>
+                              <Label prefHeight="17.0" prefWidth="250.0" text="Street Address">
+                                 <HBox.margin>
+                                    <Insets left="15.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label prefWidth="150.0" text="Occupancy">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </Label>
+                              <Label prefWidth="400.0" text="Capabilties">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </Label>
+                              <Label text="Distance" />
+                           </children>
+                        </HBox>
+                        <ScrollPane prefHeight="500.0" prefWidth="1135.0" styleClass="shelter-scroll">
+                           <content>
+                              <VBox fx:id="shelterContainer" prefHeight="582.0" prefWidth="1115.0" styleClass="find-shelters-vbox" />
+                           </content>
+                        </ScrollPane>
                      </children>
                   </VBox>
                </children>
