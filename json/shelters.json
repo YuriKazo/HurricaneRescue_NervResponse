@@ -28,7 +28,7 @@
         "occupantList": ["422a3491-6b57-4280-81c9-8c987feba223"]
     },
     {
-        "shelterID": "8c860493-3fb8-48ab-8127-beaf991340b3",
+        "shelterID": "8c860493-3fb8-48ab-8127-beaf991340b6",
         "totalOccupancy": 200,
         "currentOccupancy": 112,
         "location": {
@@ -42,7 +42,7 @@
         "occupantList": ["422a3491-6b57-4280-81c9-8c987feba223"]
     },
     {
-        "shelterID": "e5008493-b785-44fc-8f80-8b5cf6959863",
+        "shelterID": "5c9677a2-f1e5-47f2-b656-9cefdacfe162",
         "totalOccupancy": 90,
         "currentOccupancy": 84,
         "location": {
@@ -74,12 +74,12 @@
         "totalOccupancy": 300,
         "currentOccupancy": 245,
         "location": {
-            "longitude": -80.8572,
-            "latitude": 34.0298,
-            "zipLocation": "29206"
+            "longitude": -80.9379,
+            "latitude": 34.0009,
+            "zipLocation": "29207"
         },
         "street": "Forest Drive",
-        "capabilities": ["FOOD", "WATER"],
+        "capabilities": ["FOOD", "PETS_ALLOWED", "VETERINARY_CARE"],
         "waterCapacity": 200,
         "occupantList": ["422a3491-6b57-4280-81c9-8c987feba223"]
     },
@@ -144,8 +144,8 @@
         "totalOccupancy": 400,
         "currentOccupancy": 325,
         "location": {
-            "longitude": -80.8956,
-            "latitude": 34.0623,
+            "longitude": -80.9274,
+            "latitude": 34.0641,
             "zipLocation": "29223"
         },
         "street": "Two Notch Road",
