@@ -279,17 +279,57 @@
 .request-scroll, .request-scroll > .viewport { -fx-background-color: transparent; }
 .check-box { -fx-text-fill: white; -fx-font-size: 15px; }
 .request-card-expanded { -fx-background-radius: 20px; }
-.disability-choice {
-    -fx-background-color: white; -fx-background-radius: 30px;
-    -fx-border-color: #3B7F99; -fx-border-width: 3px; -fx-border-radius: 30px;
-    -fx-padding: 0 12px;
+/* Draw a single white fill inside the border, including editable/focused states. */
+.disability-choice,
+.disability-choice:editable,
+.disability-choice:editable:focused,
+.disability-choice:editable:showing {
+    -fx-background-color: white;
+    -fx-background-insets: 3px;
+    -fx-background-radius: 18px;
+    -fx-border-color: #3B7F99;
+    -fx-border-width: 3px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 21px;
+    -fx-padding: 0;
+    -fx-min-height: 42px;
+    -fx-pref-height: 42px;
+    -fx-max-height: 42px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
-.disability-choice .text-field { -fx-border-width: 0; -fx-text-fill: #1E3350; }
-.disability-choice .list-cell { -fx-text-fill: #1E3350; -fx-background-color: white; }
-.disability-choice .list-cell:filled:hover, .disability-choice .list-cell:filled:selected {
-    -fx-background-color: #D7EBF5; -fx-text-fill: #1E3350;
+.disability-choice:editable > .text-field,
+.disability-choice:editable > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-insets: 0;
+    -fx-border-radius: 0;
+    -fx-min-height: 0;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-padding: 0 16px;
+    -fx-text-fill: #1E3350;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
-
+.disability-choice:editable > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0 14px;
+}
+.disability-choice .list-cell {
+    -fx-text-fill: #1E3350;
+    -fx-background-color: white;
+}
+.disability-choice .list-cell:filled:hover,
+.disability-choice .list-cell:filled:selected {
+    -fx-background-color: #D7EBF5;
+    -fx-text-fill: #1E3350;
+}
 
 .shelter-card {
     -fx-background-color: linear-gradient(to right, rgba(85, 120, 165, 0.95), rgba(135, 185, 220, 0.95));
@@ -305,5 +345,15 @@
 .find-shelters-vbox {
     -fx-spacing: 20;
 }
-
+/* My Shelters dashboard */
 .shelter-scroll, .shelter-scroll > .viewport { -fx-background-color: transparent; }
+.shelter-dashboard { -fx-padding: 28; -fx-background-radius: 24; }
+.shelter-dashboard .label { -fx-font-size: 16px; }
+.shelter-dashboard .shelter-title { -fx-font-size: 30px; -fx-font-weight: bold; }
+.shelter-stat { -fx-background-color: rgba(50, 100, 145, 0.78); -fx-background-radius: 22; -fx-padding: 22; }
+.shelter-dashboard .shelter-number { -fx-font-size: 25px; -fx-font-weight: bold; }
+.shelter-tabs { -fx-background-color: #06294a; -fx-background-radius: 24; -fx-padding: 5; }
+.shelter-tabs .toggle-button { -fx-background-color: transparent; -fx-text-fill: white; -fx-background-radius: 22; -fx-padding: 8 18; }
+.shelter-tabs .toggle-button:selected { -fx-background-color: #2b88c7; }
+.shelter-panel { -fx-padding: 26; -fx-background-radius: 24; -fx-background-color: linear-gradient(to bottom, rgba(120,190,206,0.92), rgba(64,112,157,0.92)); }
+.shelter-row { -fx-padding: 16 0; -fx-border-color: transparent transparent rgba(255,255,255,0.6) transparent; -fx-border-width: 0 0 1 0; }

@@ -222,7 +222,7 @@
                             <Label fx:id="lbl_people_pets" text="People: 1    Pets: 0" />
                         </children></HBox>
                         <Label text="Disabilities" />
-                        <ComboBox fx:id="txt_disabilities" editable="true" prefHeight="42.0" maxWidth="Infinity" styleClass="disability-choice" />
+                        <ComboBox fx:id="txt_disabilities" editable="true" minHeight="42.0" prefHeight="42.0" maxHeight="42.0" maxWidth="Infinity" styleClass="disability-choice" />
                         <Label text="Description" />
                         <TextArea fx:id="txt_description" prefRowCount="2" wrapText="true" promptText="What help do you need?" />
                         <Label text="Additional Information/Note" />

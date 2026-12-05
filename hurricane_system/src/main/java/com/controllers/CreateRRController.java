@@ -9,6 +9,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.ChoiceDialog;
 
 import javafx.scene.Node;
+import javafx.scene.shape.Rectangle;
 
 import com.relief.App;
 import com.model.*;
@@ -46,7 +47,7 @@ public class CreateRRController {
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
         bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
-        bindVisible(navViewRequestsBox, Session.loggedIn());
+        bindVisible(navViewRequestsBox, victim.or(volunteer));
         bindVisible(navFindShelterBox, Session.loggedIn());
         bindVisible(navMySheltersBox, admin);
         bindVisible(navLogOutBox, Session.loggedIn());
@@ -61,6 +62,13 @@ public class CreateRRController {
 
         txt_disabilities.getItems().addAll("None", "Blind", "Deaf", "Paralysis", "Mental");
         txt_disabilities.setValue("None");
+        // Keep the editable field inside the rounded dropdown at every width.
+        Rectangle disabilityClip = new Rectangle();
+        disabilityClip.widthProperty().bind(txt_disabilities.widthProperty());
+        disabilityClip.heightProperty().bind(txt_disabilities.heightProperty());
+        disabilityClip.arcWidthProperty().bind(txt_disabilities.heightProperty());
+        disabilityClip.arcHeightProperty().bind(txt_disabilities.heightProperty());
+        txt_disabilities.setClip(disabilityClip);
         Account account = ReliefApplication.getInstance().viewAccount();
         if (account != null) {
             txt_first_name.setText(account.getFirstName());
