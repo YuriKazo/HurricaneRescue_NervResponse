@@ -194,7 +194,7 @@
                                  </font>
                               </Label>
                               <Button layoutX="655.0" layoutY="3.0" mnemonicParsing="false" onAction="#addFriend" text="Add" />
-                              <TextField fx:id="friendId" layoutX="420.0" layoutY="3.0" prefHeight="40.0" prefWidth="248.0" />
+                              <TextField fx:id="friendId" layoutX="420.0" layoutY="3.0" prefHeight="40.0" prefWidth="248.0" promptText="Enter new friend ID" />
                            </children>
                         </Pane>
                         <ScrollPane fitToWidth="true" prefHeight="334.8" prefWidth="741.0">
@@ -239,7 +239,7 @@
                   <AnchorPane layoutX="83.0" layoutY="512.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="25.39" prefWidth="86.51" styleClass="field-label" text="First Name" />
-                        <TextField fx:id="firstName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" />
+                        <TextField fx:id="firstName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new first name" />
                      </children>
                   </AnchorPane>
                   <Button layoutX="187.0" layoutY="747.0" onAction="#updateAccountInfo" prefHeight="48.0" prefWidth="420.0" text="Update Account Information">
@@ -250,19 +250,19 @@
                   <AnchorPane layoutX="422.0" layoutY="512.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="25.39" prefWidth="86.51" styleClass="field-label" text="Last Name" />
-                        <TextField fx:id="lastName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" />
+                        <TextField fx:id="lastName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new last name" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="83.0" layoutY="589.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="26.0" prefWidth="111.0" styleClass="field-label" text="Phone Number" />
-                        <TextField fx:id="phoneNumber" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" />
+                        <TextField fx:id="phoneNumber" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new phone number" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="422.0" layoutY="589.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="25.39" prefWidth="86.51" styleClass="field-label" text="Password" />
-                        <TextField fx:id="passWord" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" />
+                        <TextField fx:id="passWord" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new password" />
                      </children>
                   </AnchorPane>
                   <Label fx:id="updateLabel" layoutX="86.0" layoutY="701.0" style="-fx-text-fill: #FFD0D0;" wrapText="true">

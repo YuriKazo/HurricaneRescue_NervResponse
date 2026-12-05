@@ -3,12 +3,12 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -184,12 +184,11 @@
          <children>
             <Pane layoutX="22.0" layoutY="22.0" prefHeight="856.0" prefWidth="1196.0">
                <children>
-                  <HBox layoutX="408.0" layoutY="222.0" prefHeight="37.0" prefWidth="360.0" />
-                  <Button fx:id="signUp" layoutX="388.0" layoutY="684.0" onAction="#signUp" prefHeight="48.0" prefWidth="420.0" text="Sign Up" />
+                  <Button fx:id="signUp" layoutX="392.0" layoutY="753.0" onAction="#signUp" prefHeight="48.0" prefWidth="420.0" text="Sign Up" />
                   <AnchorPane layoutX="458.0" layoutY="479.0" prefHeight="118.0" prefWidth="270.0" styleClass="field-label">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" text="Password" />
-                        <TextField fx:id="txt_password" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
+                        <PasswordField fx:id="txt_password" layoutY="71.0" prefHeight="44.0" prefWidth="288.0" promptText="Enter a password" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="405.0" layoutY="40.0" prefHeight="200.0" prefWidth="386.0">
@@ -202,35 +201,41 @@
                         </ImageView>
                      </children>
                   </AnchorPane>
-                  <AnchorPane layoutX="673.0" layoutY="374.0" prefHeight="141.0" prefWidth="300.0">
+                  <AnchorPane layoutX="673.0" layoutY="374.0" prefHeight="141.0" prefWidth="300.0" styleClass="field-label">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" styleClass="field-label" text="Phone Number" />
-                        <TextField fx:id="txt_phone_number" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
+                        <TextField fx:id="txt_phone_number" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" promptText="Enter a phone number" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="673.0" layoutY="268.0" prefHeight="141.0" prefWidth="300.0">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" styleClass="field-label" text="Last Name" />
-                        <TextField fx:id="txt_last_name" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
+                        <TextField fx:id="txt_last_name" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" promptText="Enter a last name" styleClass="field-label" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="243.0" layoutY="374.0" prefHeight="141.0" prefWidth="300.0">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" styleClass="field-label" text="Email" />
-                        <TextField fx:id="txt_email" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
+                        <TextField fx:id="txt_email" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" promptText="Enter an email" styleClass="field-label" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="243.0" layoutY="268.0" prefHeight="141.0" prefWidth="300.0">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" styleClass="field-label" text="First Name" />
-                        <TextField fx:id="txt_first_name" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
+                        <TextField fx:id="txt_first_name" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" promptText="Enter a first name" styleClass="field-label" />
                      </children>
                   </AnchorPane>
-                  <Label fx:id="errorLabel" alignment="CENTER" layoutX="418.0" layoutY="614.0" prefHeight="54.0" prefWidth="361.0" textAlignment="CENTER" textFill="WHITE">
+                  <Label fx:id="errorLabel" alignment="CENTER" layoutX="422.0" layoutY="700.0" prefHeight="54.0" prefWidth="361.0" textAlignment="CENTER" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
+                  <AnchorPane fx:id="txt_confirm_password" layoutX="458.0" layoutY="582.0" prefHeight="118.0" prefWidth="270.0" styleClass="field-label">
+                     <children>
+                        <Label alignment="CENTER" layoutY="46.0" text="Confirm Password" />
+                        <PasswordField fx:id="txt_confirm_password" layoutY="71.0" prefHeight="44.0" prefWidth="288.0" promptText="Confim your password" />
+                     </children>
+                  </AnchorPane>
                </children>
             </Pane>
          </children>

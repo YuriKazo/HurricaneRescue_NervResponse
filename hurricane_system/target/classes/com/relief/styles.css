@@ -132,7 +132,9 @@
 
 /* Text fields */
 .text-field,
-.text-field:focused {
+.text-field:focused,
+.password-field,
+.password-field:focused {
     -fx-background-color: white;
     -fx-background-radius: 30px;
     -fx-background-insets: 0;
@@ -147,7 +149,8 @@
     -fx-faint-focus-color: transparent;
 }
 
-.text-field:focused {
+.text-field:focused,
+.password-field:focused {
     -fx-border-color: #4FA3C0;
 }
 

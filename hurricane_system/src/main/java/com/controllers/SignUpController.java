@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.Node;
 import javafx.scene.control.TextField;
+import javafx.scene.control.PasswordField;
 import javafx.scene.layout.VBox;
 import javafx.beans.binding.Bindings;
 import javafx.scene.control.Label;
@@ -92,7 +93,7 @@ public class SignUpController {
     private TextField txt_phone_number;
 
     @FXML
-    private TextField txt_password;
+    private PasswordField txt_password, txt_confirm_password;
 
     @FXML 
     private Label errorLabel;
@@ -104,6 +105,12 @@ public class SignUpController {
         String eM = txt_email.getText();
         String pW = txt_password.getText();
         String pN = txt_phone_number.getText();
+        String cPW = txt_confirm_password.getText();
+
+        if (!pW.equals(cPW)) {
+            errorLabel.setText("Error: Passwords do not match");
+            return;
+        }
 
         if (fN.isEmpty() || lN.isEmpty() || eM.isEmpty() || pW.isEmpty() || pN.isEmpty()) {
             errorLabel.setText("Error: Empty Field");
