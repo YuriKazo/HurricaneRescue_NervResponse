@@ -61,6 +61,11 @@ public abstract class DataConstants {
 
 
 
+    protected static final String SHELTER_NAME = "name";
+    protected static final String SHELTER_PHONE = "phone";
+    protected static final String SHELTER_MEDICAL_SUPPLIES = "medicalSupplies";
+    protected static final String SHELTER_MEDICAL_PERSONNEL = "medicalPersonnel";
+    protected static final String SHELTER_RESIDENTS = "residents";
     protected static final String SHELTER_ID = "shelterID";
     protected static final String SHELTER_TOTAL_OCCUPANCY = "totalOccupancy";
     protected static final String SHELTER_CURRENT_OCCUPANCY = "currentOccupancy";

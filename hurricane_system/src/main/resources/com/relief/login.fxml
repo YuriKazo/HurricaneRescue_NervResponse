@@ -19,7 +19,7 @@
          <children>
             <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
                <children>
-                  <Label fx:id="lbl_error" layoutX="598.0" layoutY="655.0" />
+                  <Label fx:id="lbl_error" alignment="CENTER" textAlignment="CENTER" layoutX="490.0" layoutY="622.0" prefHeight="36.0" prefWidth="243.0" wrapText="true" />
                   <Button fx:id="secondaryButton" layoutX="490.0" layoutY="572.0" onAction="#login" prefHeight="40.0" prefWidth="243.0" text="Login" />
                   <AnchorPane layoutX="419.0" prefHeight="200.0" prefWidth="270.0">
                      <children>
