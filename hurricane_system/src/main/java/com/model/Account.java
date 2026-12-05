@@ -220,4 +220,46 @@ public abstract class Account {
 	public void markComplete(UUID requestID) {
 		ReliefRequestList.getInstance().getReliefRequest(requestID).changeRequestStatus(Status.COMPLETED);
 	}
+
+	public void addSavedAccount(UUID accountID) {
+		if (!savedAccounts.contains(accountID)) {
+			savedAccounts.add(accountID);
+		}
+	}
+
+	public void removeSavedAccount(UUID accountID) {
+		savedAccounts.remove(accountID);
+	}
+
+	/*
+	 * Sets the user's first name.
+	 * @param firstName the new first name to assign to the user
+	 */
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	/**
+	 * Sets the user's last name.
+	 * @param lastName the new last name to assign to the user
+	 */
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	/**
+	 * Sets the user's password.
+	 * @param password the new password to assign to the user
+	 */
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	/**
+	 * Sets the user's phone number.
+	 * @param phoneNumber the new phone number to assign to the user
+	 */
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
+	}
 }

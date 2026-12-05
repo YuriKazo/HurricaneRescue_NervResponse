@@ -72,16 +72,30 @@ public class ReliefApplication {
     // A typed address/area and ZIP are enough. No geocoding is needed to ask for help.
     public boolean submitReliefRequest(String description, PriorityLevel priority, int people,
             ArrayList<Abilities> abilities, String address, String zip) {
-        if (!(currentAccount instanceof Victim) || description == null || description.isBlank()
-                || priority == null || zip == null || !zip.matches("\\d{5}") || people < 1) return false;
-        ReliefRequest request = new ReliefRequest(description.trim(), priority,
-                new Location(0, 0, zip), people, currentAccount.getID(),
-                abilities == null ? new ArrayList<>() : new ArrayList<>(abilities));
-        request.setAddress(address);
-        reliefRequestList.getRequests().add(request);
-        if (reliefRequestList.saveReliefRequest()) return true;
-        reliefRequestList.getRequests().remove(request);
-        return false;
+		if (currentAccount != null) {
+			if (!(currentAccount instanceof Victim) || description == null || description.isBlank()
+					|| priority == null || zip == null || !zip.matches("\\d{5}") || people < 1) return false;
+			ReliefRequest request = new ReliefRequest(description.trim(), priority,
+					new Location(0, 0, zip), people, currentAccount.getID(),
+					abilities == null ? new ArrayList<>() : new ArrayList<>(abilities));
+			request.setAddress(address);
+			reliefRequestList.getRequests().add(request);
+			if (reliefRequestList.saveReliefRequest()) return true;
+			reliefRequestList.getRequests().remove(request);
+			return false;
+		}
+		else {
+			if ( description == null || description.isBlank()
+					|| priority == null || zip == null || !zip.matches("\\d{5}") || people < 1) return false;
+			ReliefRequest request = new ReliefRequest(description.trim(), priority,
+					new Location(0, 0, zip), people,
+					abilities == null ? new ArrayList<>() : new ArrayList<>(abilities));
+			request.setAddress(address);
+			reliefRequestList.getRequests().add(request);
+			if (reliefRequestList.saveReliefRequest()) return true;
+			reliefRequestList.getRequests().remove(request);
+			return false;
+		}
     }
 
     public ArrayList<ReliefRequest> getAllRequests() {

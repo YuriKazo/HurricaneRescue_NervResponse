@@ -22,8 +22,11 @@ public class MySheltersController {
     @FXML private Button navRRButton;
 
     @FXML
-    public void initialize() {
-        
+    public void initialize() { 
+        initializeNavBar();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -44,7 +47,6 @@ public class MySheltersController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {

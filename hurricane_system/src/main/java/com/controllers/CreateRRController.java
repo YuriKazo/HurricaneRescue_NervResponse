@@ -36,28 +36,7 @@ public class CreateRRController {
 
     @FXML
     public void initialize() {
-        
-        BooleanBinding loggedOut = Session.loggedIn().not();
-        BooleanBinding victim = Session.isRole(AccountType.VICTIM);
-        BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
-        BooleanBinding admin = Session.isRole(AccountType.ADMIN);
-
-
-        bindVisible(navLoginBox, loggedOut);
-        bindVisible(navSignUpBox, loggedOut);
-        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
-        bindVisible(navViewRequestsBox, Session.loggedIn());
-        bindVisible(navFindShelterBox, Session.loggedIn());
-        bindVisible(navMySheltersBox, admin);
-        bindVisible(navLogOutBox, Session.loggedIn());
-        bindVisible(navProfileBox, Session.loggedIn());
-        
-        navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
-        AccountType role = Session.getRole();
-        if (role == AccountType.VICTIM || role == null)    return "Create RR";
-        if (role == AccountType.VOLUNTEER) return "Find RR";
-        return "";
-        }, Session.roleProperty()));
+        initializeNavBar();
 
         txt_disabilities.getItems().addAll("None", "Blind", "Deaf", "Paralysis", "Mental");
         txt_disabilities.setValue("None");
@@ -70,6 +49,29 @@ public class CreateRRController {
         }
 
 
+    }
+
+    private void initializeNavBar() {
+        BooleanBinding loggedOut = Session.loggedIn().not();
+        BooleanBinding victim = Session.isRole(AccountType.VICTIM);
+        BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
+        BooleanBinding admin = Session.isRole(AccountType.ADMIN);
+
+        bindVisible(navLoginBox, loggedOut);
+        bindVisible(navSignUpBox, loggedOut);
+        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
+        bindVisible(navViewRequestsBox, Session.loggedIn());
+        bindVisible(navFindShelterBox, Session.loggedIn());
+        bindVisible(navMySheltersBox, admin);
+        bindVisible(navLogOutBox, Session.loggedIn());
+        bindVisible(navProfileBox, Session.loggedIn());
+
+        navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
+        AccountType role = Session.getRole();
+        if (role == AccountType.VICTIM || role == null)    return "Create RR";
+        if (role == AccountType.VOLUNTEER) return "Find RR";
+        return "";
+        }, Session.roleProperty()));
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {
@@ -153,10 +155,10 @@ public class CreateRRController {
     private void submitRequest() {
         lbl_error.setText("");
         ReliefApplication app = ReliefApplication.getInstance();
-        if (!(app.viewAccount() instanceof Victim)) {
+        /*if (!(app.viewAccount() instanceof Victim)) {
             lbl_error.setText("Please log in with a victim account to submit a request.");
             return;
-        }
+        }*/
         String zip = txt_zipcode.getText().trim();
         if (!zip.matches("\\d{5}")) {
             lbl_error.setText("Enter a 5-digit ZIP code. An exact street address is optional.");
@@ -188,15 +190,25 @@ public class CreateRRController {
             lbl_error.setText("Unable to save the request. Check that the json folder is writable.");
             return;
         }
-        Victim victim = (Victim) app.viewAccount();
-        victim.getDisabilities().clear();
-        victim.getDisabilities().addAll(disabilities);
-        victim.setPets(pets > 0);
-        app.saveAccount(victim.getID());
-        try {
-            App.setRoot("viewrequestvictim");
-        } catch (IOException e) {
-            lbl_error.setText("Your request was saved, but the request screen could not open.");
+        if (app.viewAccount() != null){
+            Victim victim = (Victim) app.viewAccount();
+            victim.getDisabilities().clear();
+            victim.getDisabilities().addAll(disabilities);
+            victim.setPets(pets > 0);
+            app.saveAccount(victim.getID());
+            
+            try {
+                App.setRoot("viewrequestvictim");
+            } catch (IOException e) {
+                lbl_error.setText("Your request was saved, but the request screen could not open.");
+            }
+        } else {
+            try {
+                App.setRoot("createreliefrequest");
+                lbl_error.setText("Your request was saved");
+            } catch (IOException e) {
+                lbl_error.setText("Your request was saved");
+            }
         }
     }
 

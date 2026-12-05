@@ -40,6 +40,26 @@ public class ReliefRequest {
     }
 
     /**
+     * Creates a new relief request with a new id and a status of not accepted without an account
+     * @param description A description of the help that is needed
+     * @param level How urgent the request is
+     * @param location Where the help is needed
+     * @param victimCount The number of people the request is for
+     * @param requestor The id of the account making the request
+     * @param wantedAbilities The abilities a volunteer should have to help
+     */
+    public ReliefRequest(String description, PriorityLevel level, Location location, int victimCount, ArrayList<Abilities> wantedAbilities){
+        requestId = UUID.randomUUID();
+        this.requestorId = UUID.fromString("6e2207c7-e31a-4b21-b107-4ae052e2aa54");
+        status = Status.NOT_ACCEPTED;
+        requestDescription = description;
+        priorityLevel = level;
+        this.location = location;
+        this.victimCount = victimCount;
+        this.wantedAbilities = wantedAbilities;
+    }
+
+    /**
      * Creates a relief request from existing data, such as when loading from file
      * @param id The id of the request
      * @param requestorId The id of the account that made the request

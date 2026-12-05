@@ -21,6 +21,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.text.Font;
+import javafx.scene.control.TextField;
 
 
 public class ProfileController {
@@ -29,11 +30,20 @@ public class ProfileController {
 
     @FXML private Button navRRButton;
 
-    @FXML private Label idLabel, typeLabel;
+    @FXML private Label idLabel, typeLabel, updateLabel;
+
+    @FXML private TextField firstName, lastName, phoneNumber, passWord, friendId;
 
     @FXML
     public void initialize() {
-        
+        initializeNavBar();
+
+        setEmergencyContactBox();
+        setIDandType();
+        setFriendsBox();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -54,10 +64,6 @@ public class ProfileController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
-        setEmergencyContactBox();
-        setIDandType();
-        setFriendsBox();
     }
 
     private void setIDandType() {
@@ -78,16 +84,23 @@ public class ProfileController {
                 nameLabel.setFont(Font.font("Bold", 18));
                 Region space2 = new Region();
                 HBox.setHgrow(space2, Priority.ALWAYS);
-                Label emailLabel = new Label(account.getEmail());
-                emailLabel.setFont(Font.font("Bold", 18));
-                Region space4 = new Region();
-                space4.setPrefWidth(10);
                 Label phoneLabel = new Label(account.getPhoneNumber());
                 phoneLabel.setFont(Font.font("Bold", 18));
+                Region space4 = new Region();
+                space4.setPrefWidth(10);
+                Button removeButton = new Button("Remove");
+                removeButton.setFont(Font.font("Bold", 18));
+                removeButton.setPrefWidth(120);
+                removeButton.setOnAction(e -> {
+                    app.viewAccount().removeSavedAccount(id);
+                    app.saveAccount(app.viewAccount().getID());
+                    FriendList.getChildren().clear();
+                    setFriendsBox();
+                });
                 Region space3 = new Region();
                 space3.setPrefWidth(20);
 
-                HBox row = new HBox(nameLabel, space2, emailLabel, space4, phoneLabel, space3);
+                HBox row = new HBox(nameLabel, space2, phoneLabel, space4, removeButton, space3);
                 row.setAlignment(Pos.CENTER_LEFT);
                 row.setPadding(new Insets(0, 25, 0, 25));
                 FriendList.getChildren().add(row);
@@ -124,14 +137,49 @@ public class ProfileController {
         node.managedProperty().bind(condition);
     }
 
-    @FXML 
+    @FXML  
     private void addFriend() throws IOException {
-        
+        String friendIdText = friendId.getText().trim();
+        if (friendIdText.isEmpty())
+            return;
+
+        try {
+            UUID friendUUID = UUID.fromString(friendIdText);
+            ReliefApplication app = ReliefApplication.getInstance();
+            Account friendAccount = app.viewAccount(friendUUID);
+
+            if (friendAccount == null)
+                return;
+
+            app.viewAccount().addSavedAccount(friendUUID);
+            app.saveAccount(app.viewAccount().getID());
+            FriendList.getChildren().clear();
+            setFriendsBox();
+
+        } catch (IllegalArgumentException e) {
+            updateLabel.setText("Error: Invalid UUID format");
+        }
     }
 
-    @FXML
-    private void removeFriend() throws IOException {
-        
+
+    @FXML 
+    private void updateAccountInfo() throws IOException {
+        String fN = firstName.getText().isEmpty() ? ReliefApplication.getInstance().viewAccount().getFirstName() : firstName.getText();
+        String lN = lastName.getText().isEmpty() ? ReliefApplication.getInstance().viewAccount().getLastName() : lastName.getText();
+        String pN = phoneNumber.getText().isEmpty() ? ReliefApplication.getInstance().viewAccount().getPhoneNumber() : phoneNumber.getText();
+        String pW = passWord.getText().isEmpty() ? ReliefApplication.getInstance().viewAccount().getPassword() : passWord.getText();
+        if (pW.length() < 8) {
+            updateLabel.setText("Error: Password must be at least 8 characters");
+            return;
+        }
+
+        ReliefApplication app = ReliefApplication.getInstance();
+        Account account = app.viewAccount();
+        account.setFirstName(fN);
+        account.setLastName(lN);
+        account.setPhoneNumber(pN);
+        account.setPassword(pW);
+        app.saveAccount(account.getID());
     }
 
     @FXML

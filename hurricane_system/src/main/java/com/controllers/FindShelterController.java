@@ -22,7 +22,10 @@ public class FindShelterController {
 
     @FXML
     public void initialize() {
-        
+        initializeNavBar();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -36,7 +39,7 @@ public class FindShelterController {
         bindVisible(navMySheltersBox, admin);
         bindVisible(navLogOutBox, Session.loggedIn());
         bindVisible(navProfileBox, Session.loggedIn());
-        
+
         navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
         AccountType role = Session.getRole();
         if (role == AccountType.VICTIM || role == null)    return "Create RR";

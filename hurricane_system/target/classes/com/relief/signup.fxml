@@ -186,7 +186,7 @@
                <children>
                   <HBox layoutX="408.0" layoutY="222.0" prefHeight="37.0" prefWidth="360.0" />
                   <Button fx:id="signUp" layoutX="388.0" layoutY="684.0" onAction="#signUp" prefHeight="48.0" prefWidth="420.0" text="Sign Up" />
-                  <AnchorPane layoutX="458.0" layoutY="502.0" prefHeight="141.0" prefWidth="300.0">
+                  <AnchorPane layoutX="458.0" layoutY="479.0" prefHeight="118.0" prefWidth="270.0" styleClass="field-label">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" text="Password" />
                         <TextField fx:id="txt_password" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
@@ -226,9 +226,9 @@
                         <TextField fx:id="txt_first_name" layoutY="71.0" prefHeight="44.0" prefWidth="280.0" />
                      </children>
                   </AnchorPane>
-                  <Label fx:id="errorLabel" alignment="CENTER" layoutX="398.0" layoutY="420.0" prefHeight="150.0" prefWidth="400.0" textAlignment="CENTER" textFill="WHITE">
+                  <Label fx:id="errorLabel" alignment="CENTER" layoutX="418.0" layoutY="614.0" prefHeight="54.0" prefWidth="361.0" textAlignment="CENTER" textFill="WHITE">
                      <font>
-                        <Font name="System Bold" size="23.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                </children>

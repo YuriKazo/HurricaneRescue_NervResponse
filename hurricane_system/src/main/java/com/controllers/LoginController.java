@@ -26,7 +26,10 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        
+        initializeNavBar();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -47,7 +50,6 @@ public class LoginController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {
@@ -71,7 +73,7 @@ public class LoginController {
 
         ReliefApplication app = ReliefApplication.getInstance();
 
-        if (!app.login(username, password)) {
+        if (!app.login(username, password) || username.equals("guest")) {
             lbl_error.setText("Invalid Email or password");
             return;
         }

@@ -22,13 +22,15 @@ public class HomeController {
 
     @FXML
     public void initialize() {
-        
+        initializeNavBar();
+        displayHurricaneInfo();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
         BooleanBinding admin = Session.isRole(AccountType.ADMIN);
-
-        //Session.setRole(AccountType.ADMIN);
 
         bindVisible(navLoginBox, loggedOut);
         bindVisible(navSignUpBox, loggedOut);
@@ -38,20 +40,13 @@ public class HomeController {
         bindVisible(navMySheltersBox, admin);
         bindVisible(navLogOutBox, Session.loggedIn());
         bindVisible(navProfileBox, Session.loggedIn());
-        
+
         navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
         AccountType role = Session.getRole();
         if (role == AccountType.VICTIM || role == null)    return "Create RR";
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
-
-        try {
-            displayHurricaneInfo();
-        } catch (Exception e) {
-            lbl_hurricane_info.setText("No hurricane information available.");
-        }
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {
@@ -124,12 +119,16 @@ public class HomeController {
 
     @FXML
     private void displayHurricaneInfo() {
+        try {
         ReliefApplication app = ReliefApplication.getInstance();
-        System.out.println(app.viewHurricane().getHurricaneName());
         lbl_hurricane_info.setText("Name: "+app.viewHurricane().getHurricaneName()+
                 "\n\nCategory: "+app.viewHurricane().getHurricaneCategory()+
                 "\n\nActive Level: "+app.viewHurricane().getActiveLevel()+
                 "\n\nZip Codes: "+app.viewHurricane().getHurricaneZip());
+        }
+        catch (Exception e) {
+            lbl_hurricane_info.setText("No hurricane detected nearby.");
+        }
     }
 
     

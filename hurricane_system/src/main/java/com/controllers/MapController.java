@@ -54,8 +54,11 @@ public class MapController {
 
     @FXML
     public void initialize() {
+        initializeNavBar();
         initializeMap();
+    }
 
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -76,7 +79,6 @@ public class MapController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
     }
 
     private void initializeMap() {

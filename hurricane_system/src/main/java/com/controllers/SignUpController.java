@@ -24,7 +24,10 @@ public class SignUpController {
 
     @FXML
     public void initialize() {
-        
+        initializeNavBar();
+    }
+
+    private void initializeNavBar() {
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
@@ -45,7 +48,6 @@ public class SignUpController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {
@@ -102,6 +104,16 @@ public class SignUpController {
         String eM = txt_email.getText();
         String pW = txt_password.getText();
         String pN = txt_phone_number.getText();
+
+        if (fN.isEmpty() || lN.isEmpty() || eM.isEmpty() || pW.isEmpty() || pN.isEmpty()) {
+            errorLabel.setText("Error: Empty Field");
+            return;
+        }
+
+        if (pW.length() < 8) {
+            errorLabel.setText("Error: Password must be at least 8 characters");
+            return;
+        }
 
         ReliefApplication app = ReliefApplication.getInstance();
 
