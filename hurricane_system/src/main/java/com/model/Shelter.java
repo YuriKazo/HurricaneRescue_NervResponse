@@ -17,6 +17,11 @@ public class Shelter {
     private int waterCapacity;
     private ArrayList<UUID> occupantList;
     private UUID shelterID;
+    private String name = "";
+    private String phone = "";
+    private int medicalSupplies = -1;
+    private int medicalPersonnel = -1;
+    private ArrayList<ShelterResident> residents = new ArrayList<>();
 
     /**
      * Creates a new empty shelter with a new id
@@ -55,6 +60,41 @@ public class Shelter {
         this.capabilities = capabilities;
         this.waterCapacity = waterCapacity;
         this.occupantList = occupantList;
+    }
+
+    public String getName() {
+        if (!name.isBlank()) return name;
+        return street == null || street.isBlank() ? "Shelter" : street;
+    }
+    public void setName(String name) { this.name = name == null ? "" : name.trim(); }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone == null ? "" : phone.trim(); }
+    public int getMedicalSupplies() { return medicalSupplies; }
+    public void setMedicalSupplies(int count) { medicalSupplies = count; }
+    public int getMedicalPersonnel() { return medicalPersonnel; }
+    public void setMedicalPersonnel(int count) { medicalPersonnel = count; }
+    public ArrayList<ShelterResident> getResidents() { return residents; }
+
+    public int getAvailableSpaces() {
+        return Math.max(0, totalOccupancy - currentOccupancy);
+    }
+
+    public int getUnlistedResidents() {
+        int recorded = 0;
+        for (ShelterResident resident : residents) recorded += resident.getPeople();
+        return Math.max(0, currentOccupancy - recorded);
+    }
+
+    public boolean addResident(ShelterResident resident) {
+        if (resident == null || !resident.isValid() || resident.getPeople() > getAvailableSpaces()) return false;
+        for (ShelterResident existing : residents) if (existing.getID().equals(resident.getID())) return false;
+        residents.add(resident);
+        boolean saved;
+        if (resident.getPeople() == 1) saved = addOccupant(resident.getID());
+        else saved = addOccupant(resident.getID(), resident.getPeople());
+        if (saved) return true;
+        residents.remove(resident);
+        return false;
     }
 
     /**
@@ -183,11 +223,19 @@ public class Shelter {
      * Adds a person to the shelter, increases the current occupancy, and saves the shelters
      * @param ID The id of the person to add
      */
-    public void addOccupant(UUID ID) {
+    public boolean addOccupant(UUID ID) {
+        return addOccupant(ID, 1);
+    }
+
+    // The second version also supports a household with more than one person.
+    public boolean addOccupant(UUID ID, int people) {
+        if (ID == null || occupantList.contains(ID) || people < 1 || people > getAvailableSpaces()) return false;
         occupantList.add(ID);
-        currentOccupancy++;
-        ShelterList.getInstance().saveShelter();
-        
+        currentOccupancy += people;
+        if (ShelterList.getInstance().saveShelter()) return true;
+        occupantList.remove(ID);
+        currentOccupancy -= people;
+        return false;
     }
 
     /**
@@ -196,13 +244,23 @@ public class Shelter {
      * @param ID The id of the person to remove
      */
     public void removeOccupant(UUID ID) {
-        for (UUID obj : occupantList) {
-            if (obj == ID) {
-                occupantList.remove(obj);
-                currentOccupancy--;
-                ShelterList.getInstance().saveShelter();
-                return; 
-            }
+        if (ID == null || !occupantList.contains(ID)) return;
+        ShelterResident leaving = null;
+        for (ShelterResident resident : residents) {
+            if (resident.getID().equals(ID)) leaving = resident;
+        }
+        int people = 1;
+        if (leaving != null) people = leaving.getPeople();
+        int previous = currentOccupancy;
+        int index = occupantList.indexOf(ID);
+        int residentIndex = residents.indexOf(leaving);
+        occupantList.remove(ID);
+        if (leaving != null) residents.remove(leaving);
+        currentOccupancy = Math.max(0, currentOccupancy - people);
+        if (!ShelterList.getInstance().saveShelter()) {
+            occupantList.add(index, ID);
+            if (leaving != null) residents.add(residentIndex, leaving);
+            currentOccupancy = previous;
         }
     }
 }

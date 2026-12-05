@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<HBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterResidentRowController"
+      spacing="14" alignment="CENTER_LEFT" styleClass="shelter-row">
+   <Label fx:id="rowNumber" prefWidth="40" minWidth="0" wrapText="true" />
+   <Label fx:id="rowName" prefWidth="220" minWidth="0" wrapText="true" />
+   <Label fx:id="rowDisabilities" prefWidth="170" minWidth="0" wrapText="true" />
+   <Label fx:id="rowAge" prefWidth="65" minWidth="0" wrapText="true" />
+   <Label fx:id="rowPeople" prefWidth="65" minWidth="0" wrapText="true" />
+   <Button text="Sign out" onAction="#signOut" />
+</HBox>

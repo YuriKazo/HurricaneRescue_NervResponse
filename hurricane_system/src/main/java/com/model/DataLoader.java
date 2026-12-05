@@ -141,7 +141,25 @@ public class DataLoader extends DataConstants{
                     for (Object s : occupants)
                         occupantList.add(UUID.fromString(s.toString()));
 
-                shelters.add(new Shelter(shelterID, shelterCapacity, currentOccupancy, location, street, capabilities, waterCapacity, occupantList));
+                Shelter shelter = new Shelter(shelterID, shelterCapacity, currentOccupancy, location,
+                        street, capabilities, waterCapacity, occupantList);
+                shelter.setName((String) shelterJson.get(SHELTER_NAME));
+                shelter.setPhone((String) shelterJson.get(SHELTER_PHONE));
+                if (shelterJson.get(SHELTER_MEDICAL_SUPPLIES) != null)
+                    shelter.setMedicalSupplies(((Number) shelterJson.get(SHELTER_MEDICAL_SUPPLIES)).intValue());
+                if (shelterJson.get(SHELTER_MEDICAL_PERSONNEL) != null)
+                    shelter.setMedicalPersonnel(((Number) shelterJson.get(SHELTER_MEDICAL_PERSONNEL)).intValue());
+                JSONArray savedResidents = (JSONArray) shelterJson.get(SHELTER_RESIDENTS);
+                if (savedResidents != null) {
+                    for (Object entry : savedResidents) {
+                        JSONObject data = (JSONObject) entry;
+                        ShelterResident resident = new ShelterResident(UUID.fromString((String) data.get("id")),
+                                (String) data.get("name"), ((Number) data.get("age")).intValue(),
+                                (String) data.get("disabilities"), ((Number) data.get("people")).intValue());
+                        if (resident.isValid()) shelter.getResidents().add(resident);
+                    }
+                }
+                shelters.add(shelter);
                 
             }
 

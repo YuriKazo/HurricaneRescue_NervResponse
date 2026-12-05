@@ -320,6 +320,18 @@ public class ReliefApplication {
 	}
 
 	/**
+	 * Gets all suitable shelters based on avaliable space and wanted capabilties, sorted by nearest shelter
+	 * @param victimCount The number of people who need space
+	 * @param capabilties The capabilties the shelter must have
+	 * @param location The location used to determine distance from a shelter to that location
+	 * @return The suitable shelters ordered by nearest to furtherest, or null if no suitable shelters
+	 */
+	public ArrayList<ShelterDistance> viewSuitableShelters(int victimCount, ArrayList<Capabilities> capabilties, Location location){
+		ArrayList<Shelter> shelters = shelterList.getSuitableShelters(victimCount, capabilties);
+		return shelterList.sortByNearest(location, shelters);
+	}
+
+	/**
 	 * Gets the relief requests that belong to the logged in user
 	 * @return A list of the user's relief requests
 	 */
@@ -532,6 +544,87 @@ public class ReliefApplication {
         if (requestor instanceof Victim) ((Victim) requestor).setAssignedRescuer(volunteer);
         accountList.saveAccount();
         return true;
+    }
+
+    // Use the actual shelter object so duplicate legacy IDs cannot update another row.
+    private boolean managesShelter(Shelter shelter) {
+        return currentAccount instanceof Admin && shelter != null
+                && shelterList.getShelters().contains(shelter)
+                && ((Admin) currentAccount).getShelterList().contains(shelter.getID());
+    }
+
+    public ArrayList<Shelter> getManagedShelters() {
+        ArrayList<Shelter> result = new ArrayList<>();
+        for (Shelter shelter : shelterList.getShelters()) if (managesShelter(shelter)) result.add(shelter);
+        return result;
+    }
+
+    public boolean admitResident(Shelter shelter, ShelterResident resident) {
+        if (!managesShelter(shelter)) return false;
+        // addResident records the details, then uses Shelter.addOccupant to update the count and save.
+        return shelter.addResident(resident);
+    }
+
+    public boolean signOutResident(Shelter shelter, ShelterResident resident, int people) {
+        if (!managesShelter(shelter) || resident == null || !shelter.getResidents().contains(resident)
+                || people < 1 || people > resident.getPeople()) return false;
+        int oldPeople = resident.getPeople();
+        int oldOccupancy = shelter.getCurrentOccupancy();
+        int index = shelter.getResidents().indexOf(resident);
+        int occupantIndex = shelter.getOccupantList().indexOf(resident.getID());
+        resident.setPeople(oldPeople - people);
+        if (resident.getPeople() == 0) {
+            shelter.getResidents().remove(resident);
+            shelter.getOccupantList().remove(resident.getID());
+        }
+        shelter.setCurrentOccupancy(oldOccupancy - people);
+        if (shelterList.saveShelter()) return true;
+        resident.setPeople(oldPeople);
+        if (!shelter.getResidents().contains(resident)) shelter.getResidents().add(index, resident);
+        if (occupantIndex >= 0 && !shelter.getOccupantList().contains(resident.getID()))
+            shelter.getOccupantList().add(occupantIndex, resident.getID());
+        shelter.setCurrentOccupancy(oldOccupancy);
+        return false;
+    }
+
+    public boolean signOutUnlistedResidents(Shelter shelter, int people) {
+        if (!managesShelter(shelter) || people < 1 || people > shelter.getUnlistedResidents()) return false;
+        int previous = shelter.getCurrentOccupancy();
+        shelter.setCurrentOccupancy(previous - people);
+        if (shelterList.saveShelter()) return true;
+        shelter.setCurrentOccupancy(previous);
+        return false;
+    }
+
+    public boolean updateShelterResources(Shelter shelter, int water, int supplies, int personnel, int capacity) {
+        if (!managesShelter(shelter) || water < 0 || supplies < -1 || personnel < -1
+                || capacity < shelter.getCurrentOccupancy()) return false;
+        int oldWater = shelter.getWaterCapacity();
+        int oldSupplies = shelter.getMedicalSupplies();
+        int oldPersonnel = shelter.getMedicalPersonnel();
+        int oldCapacity = shelter.getTotalOccupancy();
+        shelter.setWaterCapacity(water);
+        shelter.setMedicalSupplies(supplies);
+        shelter.setMedicalPersonnel(personnel);
+        shelter.setTotalOccupancy(capacity);
+        if (shelterList.saveShelter()) return true;
+        shelter.setWaterCapacity(oldWater);
+        shelter.setMedicalSupplies(oldSupplies);
+        shelter.setMedicalPersonnel(oldPersonnel);
+        shelter.setTotalOccupancy(oldCapacity);
+        return false;
+    }
+
+    public boolean updateShelterContact(Shelter shelter, String name, String phone) {
+        if (!managesShelter(shelter) || name == null || name.isBlank()) return false;
+        String oldName = shelter.getName();
+        String oldPhone = shelter.getPhone();
+        shelter.setName(name);
+        shelter.setPhone(phone);
+        if (shelterList.saveShelter()) return true;
+        shelter.setName(oldName);
+        shelter.setPhone(oldPhone);
+        return false;
     }
 
 	/**

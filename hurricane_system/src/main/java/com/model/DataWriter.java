@@ -148,6 +148,21 @@ public static boolean saveShelters(){
 private static JSONObject getShelterJSON(Shelter shelter){
     JSONObject shelterDetails = new JSONObject();
     shelterDetails.put(SHELTER_ID, shelter.getID().toString());
+    shelterDetails.put(SHELTER_NAME, shelter.getName());
+    shelterDetails.put(SHELTER_PHONE, shelter.getPhone());
+    shelterDetails.put(SHELTER_MEDICAL_SUPPLIES, shelter.getMedicalSupplies());
+    shelterDetails.put(SHELTER_MEDICAL_PERSONNEL, shelter.getMedicalPersonnel());
+    JSONArray residents = new JSONArray();
+    for (ShelterResident resident : shelter.getResidents()) {
+        JSONObject entry = new JSONObject();
+        entry.put("id", resident.getID().toString());
+        entry.put("name", resident.getName());
+        entry.put("age", resident.getAge());
+        entry.put("disabilities", resident.getDisabilities());
+        entry.put("people", resident.getPeople());
+        residents.add(entry);
+    }
+    shelterDetails.put(SHELTER_RESIDENTS, residents);
     shelterDetails.put(SHELTER_TOTAL_OCCUPANCY, shelter.getTotalOccupancy());
     shelterDetails.put(SHELTER_CURRENT_OCCUPANCY, shelter.getCurrentOccupancy());
     shelterDetails.put(SHELTER_LOCATION, getLocationJSON(shelter.getLocation()));
