@@ -42,13 +42,10 @@ public class FindShelterController {
     private ReliefApplication reliefApplication = ReliefApplication.getInstance();
     @FXML
     public void initialize() {
-<<<<<<< HEAD
         initializeNavBar();
     }
 
     private void initializeNavBar() {
-=======
->>>>>>> main
         BooleanBinding loggedOut = Session.loggedIn().not();
         BooleanBinding victim = Session.isRole(AccountType.VICTIM);
         BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);

@@ -66,8 +66,6 @@ public class MySheltersController {
         if (role == AccountType.VOLUNTEER) return "Find RR";
         return "";
         }, Session.roleProperty()));
-<<<<<<< HEAD
-=======
 
         disabilityChoice.getItems().add("None");
         for (Disabilities value : Disabilities.values()) {
@@ -75,7 +73,6 @@ public class MySheltersController {
         }
         loadShelters();
 
->>>>>>> main
     }
 
     private void bindVisible(Node node, BooleanBinding condition) {

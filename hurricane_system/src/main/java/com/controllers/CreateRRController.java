@@ -37,32 +37,7 @@ public class CreateRRController {
 
     @FXML
     public void initialize() {
-<<<<<<< HEAD
         initializeNavBar();
-=======
-        
-        BooleanBinding loggedOut = Session.loggedIn().not();
-        BooleanBinding victim = Session.isRole(AccountType.VICTIM);
-        BooleanBinding volunteer = Session.isRole(AccountType.VOLUNTEER);
-        BooleanBinding admin = Session.isRole(AccountType.ADMIN);
-
-
-        bindVisible(navLoginBox, loggedOut);
-        bindVisible(navSignUpBox, loggedOut);
-        bindVisible(navRRBox, victim.or(volunteer).or(loggedOut));
-        bindVisible(navViewRequestsBox, victim.or(volunteer));
-        bindVisible(navFindShelterBox, Session.loggedIn());
-        bindVisible(navMySheltersBox, admin);
-        bindVisible(navLogOutBox, Session.loggedIn());
-        bindVisible(navProfileBox, Session.loggedIn());
-        
-        navRRButton.textProperty().bind(Bindings.createStringBinding(() -> {
-        AccountType role = Session.getRole();
-        if (role == AccountType.VICTIM || role == null)    return "Create RR";
-        if (role == AccountType.VOLUNTEER) return "Find RR";
-        return "";
-        }, Session.roleProperty()));
->>>>>>> main
 
         txt_disabilities.getItems().addAll("None", "Blind", "Deaf", "Paralysis", "Mental");
         txt_disabilities.setValue("None");

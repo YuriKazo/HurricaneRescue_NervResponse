@@ -19,18 +19,12 @@
          <children>
             <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
                <children>
-<<<<<<< HEAD
                   <Label fx:id="lbl_error" alignment="CENTER" layoutX="463.0" layoutY="527.0" prefHeight="40.0" prefWidth="250.0" textAlignment="CENTER">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font></Label>
                   <Button fx:id="secondaryButton" layoutX="388.0" layoutY="572.0" onAction="#login" prefHeight="48.0" prefWidth="420.0" text="Login" />
                   <AnchorPane layoutX="405.0" layoutY="40.0" prefHeight="200.0" prefWidth="386.0">
-=======
-                  <Label fx:id="lbl_error" alignment="CENTER" textAlignment="CENTER" layoutX="490.0" layoutY="622.0" prefHeight="36.0" prefWidth="243.0" wrapText="true" />
-                  <Button fx:id="secondaryButton" layoutX="490.0" layoutY="572.0" onAction="#login" prefHeight="40.0" prefWidth="243.0" text="Login" />
-                  <AnchorPane layoutX="419.0" prefHeight="200.0" prefWidth="270.0">
->>>>>>> main
                      <children>
                         <Label alignment="TOP_LEFT" layoutX="180.0" layoutY="13.0" prefHeight="155.0" prefWidth="202.0" styleClass="website-name" text="HURRICANE&#10;RELIEF&#10;TRACKER" />
                         <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
