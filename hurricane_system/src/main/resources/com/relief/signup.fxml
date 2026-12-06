@@ -230,7 +230,7 @@
                         <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
-                  <AnchorPane fx:id="txt_confirm_password" layoutX="458.0" layoutY="582.0" prefHeight="118.0" prefWidth="270.0" styleClass="field-label">
+                  <AnchorPane layoutX="458.0" layoutY="582.0" prefHeight="118.0" prefWidth="270.0" styleClass="field-label">
                      <children>
                         <Label alignment="CENTER" layoutY="46.0" text="Confirm Password" />
                         <PasswordField fx:id="txt_confirm_password" layoutY="71.0" prefHeight="44.0" prefWidth="288.0" promptText="Confim your password" />

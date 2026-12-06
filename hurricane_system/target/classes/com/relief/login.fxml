@@ -19,7 +19,7 @@
          <children>
             <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
                <children>
-                  <Label fx:id="lbl_error" alignment="CENTER" layoutX="463.0" layoutY="527.0" prefHeight="40.0" prefWidth="250.0" textAlignment="CENTER">
+                  <Label fx:id="lbl_error" alignment="CENTER" layoutX="388.0" layoutY="636.0" prefHeight="52.0" prefWidth="420.0" textAlignment="CENTER" wrapText="true" style="-fx-text-fill: #FFE4E4;">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font></Label>
@@ -41,7 +41,7 @@
                               <Font name="System Bold" size="20.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="txt_username" layoutY="71.0" prefHeight="40.0" prefWidth="440.0" promptText="Enter your email address" styleClass="field-label" />
+                        <TextField fx:id="txt_username" layoutY="71.0" prefHeight="40.0" prefWidth="440.0" promptText="Enter your email address" />
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="378.0" layoutY="386.0" prefHeight="141.0" prefWidth="300.0">
@@ -50,7 +50,7 @@
                            <font>
                               <Font name="System Bold" size="20.0" />
                            </font></Label>
-                        <PasswordField fx:id="txt_password1" layoutY="71.0" prefHeight="40.0" prefWidth="440.0" promptText="Enter your password" styleClass="field-label" />
+                        <PasswordField fx:id="txt_password" layoutY="71.0" prefHeight="40.0" prefWidth="440.0" promptText="Enter your password" />
                      </children>
                   </AnchorPane>
                </children>
