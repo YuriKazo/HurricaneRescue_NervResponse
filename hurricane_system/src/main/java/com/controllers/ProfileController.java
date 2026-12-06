@@ -37,8 +37,6 @@ public class ProfileController {
     @FXML
     public void initialize() {
         initializeNavBar();
-
-        setEmergencyContactBox();
         setIDandType();
         setFriendsBox();
     }
@@ -104,28 +102,6 @@ public class ProfileController {
                 row.setAlignment(Pos.CENTER_LEFT);
                 row.setPadding(new Insets(0, 25, 0, 25));
                 FriendList.getChildren().add(row);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void setEmergencyContactBox() {
-        try {
-            ReliefApplication app = ReliefApplication.getInstance();
-
-            for (String contact : app.viewAccount().getEmergencyContact()) {
-               
-                
-                Label nameLabel = new Label();
-                nameLabel.setText(contact);
-                nameLabel.setFont(Font.font("Bold", 18));
-                nameLabel.setAlignment(Pos.CENTER);
-
-                HBox row = new HBox(nameLabel);
-                row.setAlignment(Pos.CENTER);
-                row.setPadding(new Insets(0, 25, 0, 25));
-                contactList.getChildren().add(row);
             }
         } catch (Exception e) {
             e.printStackTrace();

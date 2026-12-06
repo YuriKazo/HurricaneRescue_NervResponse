@@ -218,31 +218,13 @@
                         </Label>
                      </children>
                   </Pane>
-                  <VBox alignment="TOP_CENTER" layoutX="884.0" layoutY="444.0" prefHeight="362.0" prefWidth="260.0" styleClass="friends-card">
-                     <children>
-                        <Pane prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Label layoutX="97.0" layoutY="11.0" styleClass="card-title" text="Contacts">
-                                 <font>
-                                    <Font name="System Bold" size="14.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </Pane>
-                        <ScrollPane fitToWidth="true" prefHeight="334.8" prefWidth="741.0">
-                           <content>
-                              <VBox fx:id="contactList" alignment="TOP_CENTER" prefHeight="277.0" prefWidth="258.0" spacing="15.0" styleClass="friends-list" />
-                           </content>
-                        </ScrollPane>
-                     </children>
-                  </VBox>
                   <AnchorPane layoutX="83.0" layoutY="512.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="25.39" prefWidth="86.51" styleClass="field-label" text="First Name" />
                         <TextField fx:id="firstName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new first name" />
                      </children>
                   </AnchorPane>
-                  <Button layoutX="187.0" layoutY="747.0" onAction="#updateAccountInfo" prefHeight="48.0" prefWidth="420.0" text="Update Account Information">
+                  <Button layoutX="741.0" layoutY="600.0" onAction="#updateAccountInfo" prefHeight="48.0" prefWidth="420.0" text="Update Account Information">
                      <font>
                         <Font size="19.0" />
                      </font>
@@ -253,13 +235,13 @@
                         <TextField fx:id="lastName" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new last name" />
                      </children>
                   </AnchorPane>
-                  <AnchorPane layoutX="83.0" layoutY="589.0" prefHeight="70.0" prefWidth="289.0">
+                  <AnchorPane layoutX="83.0" layoutY="648.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="26.0" prefWidth="111.0" styleClass="field-label" text="Phone Number" />
                         <TextField fx:id="phoneNumber" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new phone number" />
                      </children>
                   </AnchorPane>
-                  <AnchorPane layoutX="422.0" layoutY="589.0" prefHeight="70.0" prefWidth="289.0">
+                  <AnchorPane layoutX="422.0" layoutY="648.0" prefHeight="70.0" prefWidth="289.0">
                      <children>
                         <Label layoutX="12.0" prefHeight="25.39" prefWidth="86.51" styleClass="field-label" text="Password" />
                         <TextField fx:id="passWord" layoutX="-1.0" layoutY="23.0" prefHeight="44.0" prefWidth="289.0" promptText="Enter new password" />

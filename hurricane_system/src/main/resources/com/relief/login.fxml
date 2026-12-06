@@ -19,7 +19,7 @@
          <children>
             <Pane layoutX="37.0" layoutY="33.0" prefHeight="836.0" prefWidth="1175.0" styleClass="form-background">
                <children>
-                  <Label fx:id="lbl_error" alignment="CENTER" layoutX="388.0" layoutY="636.0" prefHeight="52.0" prefWidth="420.0" textAlignment="CENTER" wrapText="true" style="-fx-text-fill: #FFE4E4;">
+                  <Label fx:id="lbl_error" alignment="CENTER" layoutX="388.0" layoutY="636.0" prefHeight="52.0" prefWidth="420.0" style="-fx-text-fill: #FFE4E4;" textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font></Label>
