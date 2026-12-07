@@ -40,3 +40,11 @@ Hurricane prone areas often face recurring and life-threatening challenges durin
   <img src="docs/images/scrum.png" alt="Prototype" width="20">
 </a>
 <a href="docs/Victim_Prototype.pdf">Victim Prototype</a>
+
+## GUI demonstration
+<a href="https://www.youtube.com/watch?v=3ayt1U__bFY">
+  <img src="docs/images/scrum.png" alt="youtube video" width="20">
+</a>
+<a href="https://www.youtube.com/watch?v=3ayt1U__bFY">GUI showcase</a>
+
+
